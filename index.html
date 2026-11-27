@@ -26,6 +26,8 @@ entsprechend dem freigegebenen ruhigen, mobilen Reisebegleiter.
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <script src="./data.js" defer></script>
+  <script src="./data-en.js" defer></script>
+  <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -33,6 +35,7 @@ entsprechend dem freigegebenen ruhigen, mobilen Reisebegleiter.
   <header class="masthead">
     <a class="brand" href="#heute" aria-label="Indienreise: Tagesplan"><img src="./icon.svg" width="44" height="44" alt=""><span>Indien <strong>2026</strong></span></a>
     <div class="trip-dates"><span class="long-date">03. Dezember 2026 — 01. Januar 2027</span><span class="short-date" aria-hidden="true">03.12.26 – 01.01.27</span><span class="places">Goa · Bengaluru · Kerala</span></div>
+    <label class="language-control" for="language"><span>Sprache</span><select id="language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label>
     <div class="connection"><span id="connection">Verbindungsstatus wird geprüft</span><small id="offline-status">Offline-Speicher wird geprüft</small></div>
   </header>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -123,6 +126,7 @@ entsprechend dem freigegebenen ruhigen, mobilen Reisebegleiter.
         <label class="file-label" for="private-file">Private JSON-Datei auswählen<input type="file" id="private-file" accept=".json,application/json"></label>
         <button type="button" id="delete-private" class="secondary" disabled>Lokale Privatdaten löschen</button>
         <p id="private-status" role="status" aria-live="polite">Keine Privatdaten geladen.</p>
+        <p class="meta">Importierte Namen, Buchungscodes und eigene Notizen bleiben unverändert in ihrer Originalsprache.</p>
         <p>Private Daten erscheinen ausschließlich hier, niemals in der öffentlichen Druckansicht. Externe Links werden nur auf bewussten Klick geöffnet; es gibt keine eingebetteten Karten oder Analysewerkzeuge.</p>
       </div><aside><h2>Offline vorbereiten</h2><ol><li>Die Website über HTTPS vollständig laden.</li><li>Auf die Meldung „Offline bereit“ warten.</li><li>Bei Bedarf die Privatdatei importieren.</li><li>Einmal im Flugmodus erneut öffnen und prüfen.</li></ol><p>Live-Karten und fremde Websites benötigen weiterhin Internet. Der Browser kann lokale Speicher unter Umständen löschen. Wichtige Originaldokumente zusätzlich sicher mitführen.</p><button type="button" id="refresh-offline" class="secondary">Offline-Stand aktualisieren</button></aside></div>
       <div id="private-content" class="private-only"></div>

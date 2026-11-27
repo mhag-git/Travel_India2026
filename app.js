@@ -1,24 +1,46 @@
 "use strict";
 
 (() => {
-  const T = window.TRIP;
+  let T = window.TRIP;
+  const I = window.TRIP_I18N;
+  let language = "de";
+  const t = (message, values) => I ? I.text(language, message, values) : message;
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CHECK_KEY = "india2026.checks.v1";
   const PRIVATE_KEY = "india2026.private.v1";
+  const LANGUAGE_KEY = "india2026.language.v1";
   let privateData = null;
   let checks = {};
+  let lastNotice = null;
+  let offlineStatus = { message: "Offline-Speicher wird geprüft" };
 
-  function notify(message) {
-    $("#notice").textContent = message;
+  function notify(message, values) {
+    lastNotice = { message, values };
+    $("#notice").textContent = t(message, values);
     $("#notice").hidden = false;
   }
   if (!T || T.schemaVersion !== 1) {
     notify("Die Reisedaten konnten nicht geladen werden. Bitte data.js zusammen mit index.html hochladen und die Seite erneut öffnen.");
     return;
   }
-  const dateFormat = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
-  const dayFormat = new Intl.DateTimeFormat("de-DE", { weekday: "long", timeZone: "UTC" });
+  if (!I || !window.TRIP_EN) {
+    notify("Die Sprachdateien fehlen. Bitte data-en.js und i18n.js zusammen mit den anderen Website-Dateien hochladen.");
+    return;
+  }
+  const translateStatic = I.staticPage();
+  let dateFormat;
+  let dayFormat;
+  const locale = () => language === "en" ? "en-GB" : "de-DE";
+  function setLanguage(next) {
+    language = next;
+    T = I.trip(language);
+    dateFormat = new Intl.DateTimeFormat(locale(), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+    dayFormat = new Intl.DateTimeFormat(locale(), { weekday: "long", timeZone: "UTC" });
+    translateStatic(language);
+    $("#language").value = language;
+  }
+  const nights = (count) => t(count === 1 ? "{count} Nacht" : "{count} Nächte", { count });
   const shortDate = (date) => dateFormat.format(new Date(`${date}T12:00:00Z`));
   const weekday = (date) => dayFormat.format(new Date(`${date}T12:00:00Z`));
   function indiaDate() {
@@ -26,17 +48,17 @@
     const part = (type) => parts.find((p) => p.type === type).value;
     return `${part("year")}-${part("month")}-${part("day")}`;
   }
-  const dateTime = (value, zone) => new Intl.DateTimeFormat("de-DE", { timeZone: zone, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
-  const timeOnly = (value, zone) => new Intl.DateTimeFormat("de-DE", { timeZone: zone, hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+  const dateTime = (value, zone) => new Intl.DateTimeFormat(locale(), { timeZone: zone, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(value));
+  const timeOnly = (value, zone) => new Intl.DateTimeFormat(locale(), { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(value));
   const localDate = (value) => value.slice(0, 10);
   function link(url, label) {
     if (!/^https:\/\//.test(url)) return "";
     return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
   }
-  const mapLink = (query, label = "In Karte suchen") => query ? link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, label) : "";
+  const mapLink = (query, label = "In Karte suchen") => query ? link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, t(label)) : "";
   const source = (id) => {
     const s = T.sources.find((item) => item.id === id);
-    return s ? esc(s.title) : "Quelle offen";
+    return s ? esc(s.title) : t("Quelle offen");
   };
   const badge = (label, warning = false) => `<span class="badge${warning ? " warning" : ""}">${esc(label)}</span>`;
   const stayForDay = (date) => T.stays.find((stay) => stay.start <= date && stay.end > date);
@@ -50,7 +72,7 @@
       const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : null;
     } catch (error) {
-      notify(`Lokale Daten konnten nicht gelesen werden (${error.name}). Browser-Speicher freigeben oder beschädigte Daten in den Website-Einstellungen löschen. Es wurden keine Daten ersetzt.`);
+      notify("Lokale Daten konnten nicht gelesen werden ({error}). Browser-Speicher freigeben oder beschädigte Daten in den Website-Einstellungen löschen. Es wurden keine Daten ersetzt.", { error: error.name });
       return null;
     }
   }
@@ -59,10 +81,13 @@
       localStorage.setItem(key, JSON.stringify(value));
       return true;
     } catch (error) {
-      notify(`Speichern auf diesem Gerät fehlgeschlagen (${error.name}). Speicherberechtigung oder freien Platz prüfen. Die Änderung ist nicht dauerhaft gespeichert.`);
+      notify("Speichern auf diesem Gerät fehlgeschlagen ({error}). Speicherberechtigung oder freien Platz prüfen. Die Änderung ist nicht dauerhaft gespeichert.", { error: error.name });
       return false;
     }
   }
+  const storedLanguage = readStored(LANGUAGE_KEY);
+  setLanguage(storedLanguage === "en" ? "en" : "de");
+  if (storedLanguage !== null && storedLanguage !== "de" && storedLanguage !== "en") notify("Die gespeicherte Sprache ist ungültig. Bitte Deutsch oder English erneut auswählen.");
   const storedChecks = readStored(CHECK_KEY);
   if (storedChecks) {
     if (typeof storedChecks === "object" && !Array.isArray(storedChecks) && Object.values(storedChecks).every((value) => typeof value === "boolean")) {
@@ -73,9 +98,9 @@
   }
 
   function validatePrivate(input) {
-    const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    const assert = (condition, message) => { if (!condition) throw new Error(t(message)); };
     const text = (value, label, max = 800) => {
-      assert(typeof value === "string" && value.length <= max, `${label}: Text fehlt oder ist zu lang.`);
+      if (typeof value !== "string" || value.length > max) throw new Error(t("{label}: Text fehlt oder ist zu lang.", { label: t(label) }));
       return value;
     };
     assert(input && typeof input === "object" && !Array.isArray(input), "Die Datei muss ein JSON-Objekt enthalten.");
@@ -102,7 +127,7 @@
   let storedPrivate = readStored(PRIVATE_KEY);
   if (storedPrivate) {
     try { privateData = validatePrivate(storedPrivate); }
-    catch (error) { notify(`Gespeicherte Privatdaten nicht geladen: ${error.message} Bitte eine gültige Datei erneut importieren oder lokale Privatdaten löschen.`); }
+    catch (error) { notify("Gespeicherte Privatdaten nicht geladen: {error} Bitte eine gültige Datei erneut importieren oder lokale Privatdaten löschen.", { error: error.message }); }
   }
 
   function showView(id, focus = false) {
@@ -153,7 +178,7 @@
   function flightArrival(flight) {
     return flight.arrival
       ? dateTime(flight.arrival, flight.toZone)
-      : `${flight.arrivalCandidates.map((candidate) => timeOnly(candidate, flight.toZone)).join(" / ")} Uhr am ${shortDate(localDate(flight.arrivalCandidates[0]))} – ungeklärt`;
+      : t("{times} Uhr am {date} – ungeklärt", { times: flight.arrivalCandidates.map((candidate) => timeOnly(candidate, flight.toZone)).join(" / "), date: shortDate(localDate(flight.arrivalCandidates[0])) });
   }
   function renderDay() {
     const day = dayFor(selectedDate);
@@ -166,36 +191,36 @@
     const next = dayFlights.length ? dayFlights : (upcoming ? [upcoming] : []);
     $("#travel-date").value = date;
     const index = T.days.indexOf(day);
-    $("#day-position").textContent = `Tag ${index + 1} von ${T.days.length}`;
+    $("#day-position").textContent = t("Tag {day} von {total}", { day: index + 1, total: T.days.length });
     $("#previous-day").disabled = index === 0;
     $("#next-day").disabled = index === T.days.length - 1;
     const actualToday = indiaDate();
-    $("#trip-context").textContent = actualToday < T.start ? "Vorfreude-Modus: Wählt euren Reisetag und schaut voraus."
-      : actualToday > T.end ? "Die Reise ist zu Ende. Hier bleibt euer vollständiger Reiseplan."
-        : `Heute in Indien: ${shortDate(actualToday)}. Der ausgewählte Tag lässt sich jederzeit ändern.`;
+    $("#trip-context").textContent = actualToday < T.start ? t("Vorfreude-Modus: Wählt euren Reisetag und schaut voraus.")
+      : actualToday > T.end ? t("Die Reise ist zu Ende. Hier bleibt euer vollständiger Reiseplan.")
+        : t("Heute in Indien: {date}. Der ausgewählte Tag lässt sich jederzeit ändern.", { date: shortDate(actualToday) });
     $("#jump-today").disabled = actualToday < T.start || actualToday > T.end;
-    const overnight = stay ? `<strong>${esc(stay.name)}</strong><span>${esc(stay.area)}</span><span>${badge("Gebucht")} ${stay.nights} Nacht${stay.nights === 1 ? "" : "e"} · bis ${shortDate(stay.end)}</span>`
-      : date === T.start ? "<strong>Nacht an Bord</strong><span>Ankunft in Goa am 4. Dezember</span>" : "<strong>Heimreise</strong><span>Flugziel Frankfurt, danach weiter nach Stuttgart</span>";
+    const overnight = stay ? `<strong>${esc(stay.name)}</strong><span>${esc(stay.area)}</span><span>${badge(t("Gebucht"))} ${nights(stay.nights)} · ${t("bis {date}", { date: shortDate(stay.end) })}</span>`
+      : date === T.start ? `<strong>${t("Nacht an Bord")}</strong><span>${t("Ankunft in Goa am 4. Dezember")}</span>` : `<strong>${t("Heimreise")}</strong><span>${t("Flugziel Frankfurt, danach weiter nach Stuttgart")}</span>`;
     $("#day-content").innerHTML = `
       <div class="day-layout">
-        <article class="day-sheet"><span class="day-arc" aria-hidden="true"></span><div class="date-line">${esc(weekday(date))}, ${shortDate(date)}</div><h2>${esc(title)}</h2>${badge(type)}<p class="day-summary">${esc(fixed)}</p><div class="overnight">${overnight}${stay ? `<div class="inline-links"><button class="secondary on-dark" type="button" data-hotel="${esc(stay.id)}">Unterkunft ansehen</button></div>` : ""}</div></article>
-        <section class="next-steps" aria-labelledby="next-title"><h2 id="next-title">Das ist jetzt wichtig</h2><div class="action-row"><p>${esc(important)}</p></div>
-        ${next.map((flight) => `<div class="action-row"><p class="meta">${dayFlights.length ? "Flug an diesem Tag" : "Nächster Flug"} · ${esc(flight.number)}</p><h3>${esc(flight.fromName)} → ${esc(flight.toName)}</h3><p>${esc(dateTime(flight.departure, flight.fromZone))} Uhr · Abflug-Ortszeit</p><a href="#fluege">Flugdetails öffnen</a></div>`).join("")}
-        ${transfers.map((transfer) => `<div class="action-row"><p class="meta">Transfer organisiert · Details teils offen</p><h3>${esc(transfer.title)}</h3>${transfer.duration ? `<p>${esc(transfer.duration)}</p>` : ""}<p class="meta">${esc(transfer.note)}</p></div>`).join("")}
-        ${!next.length && !transfers.length ? '<div class="action-row"><p>Kein weiterer Flug oder Transfer für diesen Tag dokumentiert.</p></div>' : ""}
+        <article class="day-sheet"><span class="day-arc" aria-hidden="true"></span><div class="date-line">${esc(weekday(date))}, ${shortDate(date)}</div><h2>${esc(title)}</h2>${badge(type)}<p class="day-summary">${esc(fixed)}</p><div class="overnight">${overnight}${stay ? `<div class="inline-links"><button class="secondary on-dark" type="button" data-hotel="${esc(stay.id)}">${t("Unterkunft ansehen")}</button></div>` : ""}</div></article>
+        <section class="next-steps" aria-labelledby="next-title"><h2 id="next-title">${t("Das ist jetzt wichtig")}</h2><div class="action-row"><p>${esc(important)}</p></div>
+        ${next.map((flight) => `<div class="action-row"><p class="meta">${t(dayFlights.length ? "Flug an diesem Tag" : "Nächster Flug")} · ${esc(flight.number)}</p><h3>${esc(flight.fromName)} → ${esc(flight.toName)}</h3><p>${esc(t("{time} Uhr · Abflug-Ortszeit", { time: dateTime(flight.departure, flight.fromZone) }))}</p><a href="#fluege">${t("Flugdetails öffnen")}</a></div>`).join("")}
+        ${transfers.map((transfer) => `<div class="action-row"><p class="meta">${t("Transfer organisiert · Details teils offen")}</p><h3>${esc(transfer.title)}</h3>${transfer.duration ? `<p>${esc(transfer.duration)}</p>` : ""}<p class="meta">${esc(transfer.note)}</p></div>`).join("")}
+        ${!next.length && !transfers.length ? `<div class="action-row"><p>${t("Kein weiterer Flug oder Transfer für diesen Tag dokumentiert.")}</p></div>` : ""}
         </section>
       </div>
-      <div class="day-extra"><section><h2>Wenn ihr Lust habt</h2>${badge("Nicht zusätzlich gebucht")}<p>${esc(suggestion)}</p>${guide ? `<button type="button" class="secondary" data-guide="${esc(guide.id)}">Guide für ${esc(guide.title)}</button>` : ""}</section><section><h2>Gut zu wissen</h2><p>${stay ? esc(stay.note) : "Dokumente und Medikamente griffbereit halten. Die hier angezeigten Zeiten stammen aus Buchungsunterlagen und sind kein Live-Status."}</p><p class="meta">Route: Excel und bestätigte Aufenthaltsdaten. Aktivitäten: flexible Vorschläge.</p></section></div>`;
+      <div class="day-extra"><section><h2>${t("Wenn ihr Lust habt")}</h2>${badge(t("Nicht zusätzlich gebucht"))}<p>${esc(suggestion)}</p>${guide ? `<button type="button" class="secondary" data-guide="${esc(guide.id)}">${esc(t("Guide für {place}", { place: guide.title }))}</button>` : ""}</section><section><h2>${t("Gut zu wissen")}</h2><p>${stay ? esc(stay.note) : t("Dokumente und Medikamente griffbereit halten. Die hier angezeigten Zeiten stammen aus Buchungsunterlagen und sind kein Live-Status.")}</p><p class="meta">${t("Route: Excel und bestätigte Aufenthaltsdaten. Aktivitäten: flexible Vorschläge.")}</p></section></div>`;
   }
 
   function renderRoute() {
     $("#route-content").innerHTML = T.days.map(([date, title, , type, fixed]) => {
       const stay = stayForDay(date);
-      return `<article class="route-day"><time datetime="${date}">${shortDate(date).slice(0, 6)}<span>${esc(weekday(date))}</span></time><div><h3>${esc(title)} ${badge(type)}</h3><p>${esc(fixed)}</p><p class="meta">${stay ? `Übernachtung: ${esc(stay.name)}` : date === T.start ? "Nacht an Bord" : "Heimreise"}</p></div><button type="button" class="open-day" data-day="${date}" aria-label="Tagesplan für ${shortDate(date)} öffnen"><span class="open-label">Tag öffnen</span> →</button></article>`;
+      return `<article class="route-day"><time datetime="${date}">${shortDate(date).slice(0, 5)}<span>${esc(weekday(date))}</span></time><div><h3>${esc(title)} ${badge(type)}</h3><p>${esc(fixed)}</p><p class="meta">${stay ? `${t("Übernachtung:")} ${esc(stay.name)}` : t(date === T.start ? "Nacht an Bord" : "Heimreise")}</p></div><button type="button" class="open-day" data-day="${date}" aria-label="${t("Tagesplan für {date} öffnen", { date: shortDate(date) })}"><span class="open-label">${t("Tag öffnen")}</span> →</button></article>`;
     }).join("");
   }
   function renderHotels() {
-    $("#hotels-content").innerHTML = T.stays.map((stay) => `<article class="hotel-row" id="stay-${esc(stay.id)}"><div><div class="stay-date">${shortDate(stay.start)}<br> — ${shortDate(stay.end)}</div><p class="meta">${stay.nights} Nacht${stay.nights === 1 ? "" : "e"}</p>${badge("Gebucht")}</div><div><h2>${esc(stay.name)}</h2><p>${esc(stay.area)}</p><p>${esc(stay.note)}</p><p class="hotel-address"><span class="meta">Adresse</span>${stay.address ? esc(stay.address) : "Vollständige Anschrift nicht dokumentiert; Kartenziel vor Fahrt abgleichen."}</p><div class="inline-links hotel-actions">${mapLink(stay.map, "Karte")}${stay.website ? link(stay.website, "Website") : ""}<button type="button" class="secondary" data-guide="${esc(stay.place)}">Ortsguide</button><button type="button" class="secondary" data-map-focus="${esc(stay.id)}">Reisekarte</button></div><details class="hotel-facts"><summary>Buchungsdetails & offene Punkte</summary><dl><dt>Check-in / -out</dt><dd>Individuelle Uhrzeiten fehlen.</dd><dt>Zimmer / Leistungen</dt><dd>Kategorie, Belegung und Verpflegung nicht dokumentiert.</dd><dt>Kontakt / Storno</dt><dd>Buchungsspezifische Angaben fehlen.</dd><dt>Quelle</dt><dd>${source(stay.source)}; Zeitraum durch Reisende bestätigt.</dd></dl></details></div></article>`).join("");
+    $("#hotels-content").innerHTML = T.stays.map((stay) => `<article class="hotel-row" id="stay-${esc(stay.id)}"><div><div class="stay-date">${shortDate(stay.start)}<br> — ${shortDate(stay.end)}</div><p class="meta">${nights(stay.nights)}</p>${badge(t("Gebucht"))}</div><div><h2>${esc(stay.name)}</h2><p>${esc(stay.area)}</p><p>${esc(stay.note)}</p><p class="hotel-address"><span class="meta">${t("Adresse")}</span>${stay.address ? esc(stay.address) : t("Vollständige Anschrift nicht dokumentiert; Kartenziel vor Fahrt abgleichen.")}</p><div class="inline-links hotel-actions">${mapLink(stay.map, "Karte")}${stay.website ? link(stay.website, t("Website")) : ""}<button type="button" class="secondary" data-guide="${esc(stay.place)}">${t("Ortsguide")}</button><button type="button" class="secondary" data-map-focus="${esc(stay.id)}">${t("Reisekarte")}</button></div><details class="hotel-facts"><summary>${t("Buchungsdetails & offene Punkte")}</summary><dl><dt>${t("Check-in / -out")}</dt><dd>${t("Individuelle Uhrzeiten fehlen.")}</dd><dt>${t("Zimmer / Leistungen")}</dt><dd>${t("Kategorie, Belegung und Verpflegung nicht dokumentiert.")}</dd><dt>${t("Kontakt / Storno")}</dt><dd>${t("Buchungsspezifische Angaben fehlen.")}</dd><dt>${t("Quelle")}</dt><dd>${source(stay.source)}${t("; Zeitraum durch Reisende bestätigt.")}</dd></dl></details></div></article>`).join("");
   }
   const MAP_VIEWS = {
     overview: {
@@ -231,12 +256,12 @@
     const legs = MAP_LEGS.filter(([a, b]) => inside(coords(a)) && inside(coords(b)))
       .map(([a, b, flight]) => flight ? `<path class="map-flight" d="${curve(coords(a), coords(b))}"/>` : `<path class="map-ground" d="M${pt(coords(a)).join(" ")} L${pt(coords(b)).join(" ")}"/>`).join("");
     const external = key === "overview"
-      ? `<path class="map-flight" d="${curve([16.1, 73.55], T.atlas.airports[0].at, -0.25)}"/><text class="map-note" x="66" y="20" font-size="${fontSize - 2}">aus Mumbai (Anreise)</text><path class="map-flight" d="${curve(T.atlas.airports[2].at, [10.95, 73], 0.18)}"/><text class="map-note" x="8" y="${pt([11.15, 73])[1]}" font-size="${fontSize - 2}">nach Kuwait · Frankfurt</text>`
+      ? `<path class="map-flight" d="${curve([16.1, 73.55], T.atlas.airports[0].at, -0.25)}"/><text class="map-note" x="66" y="20" font-size="${fontSize - 2}">${t("aus Mumbai (Anreise)")}</text><path class="map-flight" d="${curve(T.atlas.airports[2].at, [10.95, 73], 0.18)}"/><text class="map-note" x="8" y="${pt([11.15, 73])[1]}" font-size="${fontSize - 2}">${t("nach Kuwait · Frankfurt")}</text>`
       : "";
     const detailFrame = key === "overview"
-      ? (() => { const [x1, y1] = pt([kerala.n, kerala.w]); const [x2, y2] = pt([kerala.s, kerala.e]); return `<rect class="map-frame" x="${x1}" y="${y1}" width="${round(x2 - x1)}" height="${round(y2 - y1)}" rx="4"/><text class="map-note" x="${x2}" y="${round(y2 + fontSize + 4)}" text-anchor="end" font-size="${fontSize - 2}">Kerala-Detail ↓</text>`; })()
+      ? (() => { const [x1, y1] = pt([kerala.n, kerala.w]); const [x2, y2] = pt([kerala.s, kerala.e]); return `<rect class="map-frame" x="${x1}" y="${y1}" width="${round(x2 - x1)}" height="${round(y2 - y1)}" rx="4"/><text class="map-note" x="${x2}" y="${round(y2 + fontSize + 4)}" text-anchor="end" font-size="${fontSize - 2}">${t("Kerala-Detail ↓")}</text>`; })()
       : "";
-    const regions = v.regions.map(([label, lat, lon]) => `<text class="map-region" x="${pt([lat, lon])[0]}" y="${pt([lat, lon])[1]}" text-anchor="middle" font-size="${fontSize}">${esc(label)}</text>`).join("");
+    const regions = v.regions.map(([label, lat, lon]) => `<text class="map-region" x="${pt([lat, lon])[0]}" y="${pt([lat, lon])[1]}" text-anchor="middle" font-size="${fontSize}">${esc(t(label))}</text>`).join("");
     const airports = T.atlas.airports.filter((airport) => inside(airport.at)).map((airport) => {
       const [x, y] = pt(airport.at);
       const left = airport.code === "GOI";
@@ -249,16 +274,16 @@
       if (key === "overview" && inKerala(point.at)) return `<circle class="map-dot" cx="${x}" cy="${y}" r="4.5"/>`;
       const r = key === "overview" ? 13 : 12.5;
       const lx = point.side === "l" ? x - r - 6 : x + r + 6;
-      return `<g class="map-stop" data-map-stay="${esc(stay.id)}" tabindex="0" role="button" aria-label="Station ${n}: ${esc(stay.name)}, ${shortDate(stay.start)} bis ${shortDate(stay.end)}"><circle class="map-hit" cx="${x}" cy="${y}" r="24"/><circle class="map-pin" cx="${x}" cy="${y}" r="${r}"/><text class="map-number" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${fontSize - 2}">${n}</text><text class="map-label" x="${lx}" y="${y}" text-anchor="${point.side === "l" ? "end" : "start"}" dominant-baseline="central" font-size="${fontSize}">${esc(point.label)}</text></g>`;
+      return `<g class="map-stop" data-map-stay="${esc(stay.id)}" tabindex="0" role="button" aria-label="${esc(t("Station {number}: {name}, {start} bis {end}", { number: n, name: stay.name, start: shortDate(stay.start), end: shortDate(stay.end) }))}"><circle class="map-hit" cx="${x}" cy="${y}" r="24"/><circle class="map-pin" cx="${x}" cy="${y}" r="${r}"/><text class="map-number" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${fontSize - 2}">${n}</text><text class="map-label" x="${lx}" y="${y}" text-anchor="${point.side === "l" ? "end" : "start"}" dominant-baseline="central" font-size="${fontSize}">${esc(point.label)}</text></g>`;
     }).join("");
-    $(`#map-${key}`).innerHTML = `<svg viewBox="0 0 ${round(width)} ${round(height)}" role="group" aria-label="${esc(v.title)}"><title>${esc(v.title)}</title><rect class="map-sea" width="${round(width)}" height="${round(height)}"/><polygon class="map-land" points="${land}"/>${regions}${detailFrame}${legs}${external}${airports}${markers}</svg><figcaption>${key === "overview" ? "Gesamtreise: Goa → Bengaluru → Kerala" : "Kerala: Kochi → Munnar → Thekkady → Backwaters → Marari → Flughafen"}</figcaption>`;
+    $(`#map-${key}`).innerHTML = `<svg viewBox="0 0 ${round(width)} ${round(height)}" role="group" aria-label="${esc(t(v.title))}"><title>${esc(t(v.title))}</title><rect class="map-sea" width="${round(width)}" height="${round(height)}"/><polygon class="map-land" points="${land}"/>${regions}${detailFrame}${legs}${external}${airports}${markers}</svg><figcaption>${t(key === "overview" ? "Gesamtreise: Goa → Bengaluru → Kerala" : "Kerala: Kochi → Munnar → Thekkady → Backwaters → Marari → Flughafen")}</figcaption>`;
   }
   function renderMap() {
     renderMapView("overview");
     renderMapView("kerala");
     $("#station-list").innerHTML = T.stays.map((stay, index) => {
       const point = T.atlas.stays[stay.id] || {};
-      return `<li class="station" id="station-${esc(stay.id)}"><span class="station-no" aria-hidden="true">${index + 1}</span><div><p class="meta">${shortDate(stay.start)} – ${shortDate(stay.end)} · ${stay.nights} Nacht${stay.nights === 1 ? "" : "e"}</p><h2>${esc(stay.name)}</h2><p>${esc(stay.area)}</p>${point.open ? `<p class="meta">${esc(point.open)}</p>` : ""}<div class="inline-links station-actions"><button type="button" class="secondary" data-map-focus="${esc(stay.id)}">Auf Karte zeigen</button>${mapLink(stay.map, "Google Maps")}<button type="button" class="secondary" data-hotel="${esc(stay.id)}">Unterkunft</button></div></div></li>`;
+      return `<li class="station" id="station-${esc(stay.id)}"><span class="station-no" aria-hidden="true">${index + 1}</span><div><p class="meta">${shortDate(stay.start)} – ${shortDate(stay.end)} · ${nights(stay.nights)}</p><h2>${esc(stay.name)}</h2><p>${esc(stay.area)}</p>${point.open ? `<p class="meta">${esc(point.open)}</p>` : ""}<div class="inline-links station-actions"><button type="button" class="secondary" data-map-focus="${esc(stay.id)}">${t("Auf Karte zeigen")}</button>${mapLink(stay.map, "Google Maps")}<button type="button" class="secondary" data-hotel="${esc(stay.id)}">${t("Unterkunft")}</button></div></div></li>`;
     }).join("");
   }
   function selectStation(id, reveal) {
@@ -281,16 +306,16 @@
     if (marker && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); selectStation(marker.dataset.mapStay, "list"); }
   });
   function renderFlights() {
-    $("#flights-content").innerHTML = T.journeys.map((journey) => `<section class="flight-group"><h2>${esc(journey.title)}</h2><p>${esc(journey.note)}</p>${T.flights.filter((flight) => flight.journey === journey.id).map((flight) => `<article class="flight"><div class="flight-header"><h3>${esc(flight.number)} · ${esc(flight.airline)}</h3><span class="meta">Buchungsunterlagen · kein Live-Status</span></div><div class="flight-path"><div><span class="airport-code">${esc(flight.from)}</span><div>${esc(flight.fromName)}</div><span class="flight-time">${esc(timeOnly(flight.departure, flight.fromZone))} Uhr</span><span class="meta">${shortDate(localDate(flight.departure))}<br>${esc(flight.fromZone)}</span></div><div class="flight-middle">${flight.arrival ? duration(flight) : "Ankunft offen"}</div><div><span class="airport-code">${esc(flight.to)}</span><div>${esc(flight.toName)}</div><span class="flight-time">${flight.arrival ? `${esc(timeOnly(flight.arrival, flight.toZone))} Uhr` : "09:15 / 09:40?"}</span><span class="meta">${shortDate(localDate(flight.arrival || flight.arrivalCandidates[0]))}<br>${esc(flight.toZone)}</span></div></div><div class="flight-details"><div>Abflugterminal: ${flight.fromTerminal ? esc(flight.fromTerminal) + " laut Beleg" : "nicht angegeben"}</div><div>Ankunftsterminal: ${flight.toTerminal ? esc(flight.toTerminal) + " laut Beleg" : "nicht angegeben"}</div><div>${esc(flight.baggage)}</div><div>${flight.arrival ? "Dauer aus den Ortszeiten berechnet." : badge("Ankunftszeit ungeklärt", true)}</div></div><p class="flight-note">${esc(flight.note)}</p></article>`).join("")}</section>`).join("");
+    $("#flights-content").innerHTML = T.journeys.map((journey) => `<section class="flight-group"><h2>${esc(journey.title)}</h2><p>${esc(journey.note)}</p>${T.flights.filter((flight) => flight.journey === journey.id).map((flight) => `<article class="flight"><div class="flight-header"><h3>${esc(flight.number)} · ${esc(flight.airline)}</h3><span class="meta">${t("Buchungsunterlagen · kein Live-Status")}</span></div><div class="flight-path"><div><span class="airport-code">${esc(flight.from)}</span><div>${esc(flight.fromName)}</div><span class="flight-time">${esc(timeOnly(flight.departure, flight.fromZone))} ${t("Uhr")}</span><span class="meta">${shortDate(localDate(flight.departure))}<br>${esc(flight.fromZone)}</span></div><div class="flight-middle">${flight.arrival ? duration(flight) : t("Ankunft offen")}</div><div><span class="airport-code">${esc(flight.to)}</span><div>${esc(flight.toName)}</div><span class="flight-time">${flight.arrival ? `${esc(timeOnly(flight.arrival, flight.toZone))} ${t("Uhr")}` : "09:15 / 09:40?"}</span><span class="meta">${shortDate(localDate(flight.arrival || flight.arrivalCandidates[0]))}<br>${esc(flight.toZone)}</span></div></div><div class="flight-details"><div>${t("Abflugterminal:")} ${flight.fromTerminal ? esc(flight.fromTerminal) + " " + t("laut Beleg") : t("nicht angegeben")}</div><div>${t("Ankunftsterminal:")} ${flight.toTerminal ? esc(flight.toTerminal) + " " + t("laut Beleg") : t("nicht angegeben")}</div><div>${esc(flight.baggage)}</div><div>${flight.arrival ? t("Dauer aus den Ortszeiten berechnet.") : badge(t("Ankunftszeit ungeklärt"), true)}</div></div><p class="flight-note">${esc(flight.note)}</p></article>`).join("")}</section>`).join("");
   }
   function duration(flight) {
     const minutes = Math.round((new Date(flight.arrival) - new Date(flight.departure)) / 60000);
-    return `${Math.floor(minutes / 60)} Std. ${minutes % 60} Min.`;
+    return t("{hours} Std. {minutes} Min.", { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
   }
   function renderGuide(id) {
     const guide = guideFor(id) || T.guides[0];
     $("#guide-place").value = guide.id;
-    $("#guide-content").innerHTML = `<article><div class="guide-intro"><div><h2>${esc(guide.title)}</h2><h3>${esc(guide.subtitle)}</h3><p>${esc(guide.intro)}</p></div><div class="guide-tip"><h3>Unser roter Faden</h3><p>${esc(guide.tip)}</p></div></div><div class="guide-columns"><section aria-label="Vorschläge vor Ort">${guide.items.map(([title, meta, description, map]) => `<article class="guide-item"><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p><p>${esc(description)}</p>${mapLink(map, "Ziel in Karte suchen")}</article>`).join("")}</section><aside><h3>Auf den Teller</h3><p>${esc(guide.food)}</p><h3>Vor Ort beachten</h3><p>${esc(guide.practical)}</p><h3>Quellen & Einordnung</h3><p class="meta">Eigene, unverbindliche Tagesvorschläge. Keine aktuellen Öffnungszeiten, Preise oder Verfügbarkeiten bestätigt.</p><div class="inline-links">${guide.sources.map((id) => { const s = T.sources.find((entry) => entry.id === id); return s.url ? link(s.url, s.title) : `<span>${esc(s.title)}</span>`; }).join("")}</div><p class="meta">Recherche- und Planungsstand: ${shortDate(T.updated)}.</p></aside></div></article>`;
+    $("#guide-content").innerHTML = `<article><div class="guide-intro"><div><h2>${esc(guide.title)}</h2><h3>${esc(guide.subtitle)}</h3><p>${esc(guide.intro)}</p></div><div class="guide-tip"><h3>${t("Unser roter Faden")}</h3><p>${esc(guide.tip)}</p></div></div><div class="guide-columns"><section aria-label="${t("Vorschläge vor Ort")}">${guide.items.map(([title, meta, description, map]) => `<article class="guide-item"><h3>${esc(title)}</h3><p class="meta">${esc(meta)}</p><p>${esc(description)}</p>${mapLink(map, "Ziel in Karte suchen")}</article>`).join("")}</section><aside><h3>${t("Auf den Teller")}</h3><p>${esc(guide.food)}</p><h3>${t("Vor Ort beachten")}</h3><p>${esc(guide.practical)}</p><h3>${t("Quellen & Einordnung")}</h3><p class="meta">${t("Eigene, unverbindliche Tagesvorschläge. Keine aktuellen Öffnungszeiten, Preise oder Verfügbarkeiten bestätigt.")}</p><div class="inline-links">${guide.sources.map((id) => { const s = T.sources.find((entry) => entry.id === id); return s.url ? link(s.url, s.title) : `<span>${esc(s.title)}</span>`; }).join("")}</div><p class="meta">${t("Recherche- und Planungsstand: {date}.", { date: shortDate(T.updated) })}</p></aside></div></article>`;
   }
   function renderChecks() {
     const list = (items, prefix) => items.map(([id, title, note]) => {
@@ -302,11 +327,11 @@
   }
   function renderPrivate() {
     $("#delete-private").disabled = !privateData && !storedPrivate;
-    $("#private-status").textContent = privateData ? "Privatdaten geladen. Nur in diesem Browserprofil verfügbar; keine Cloud-Synchronisierung." : "Keine Privatdaten geladen.";
-    $("#private-content").innerHTML = privateData ? `<h2>Reisende</h2><p>${privateData.travelers.map(esc).join(" · ")}</p>${privateData.bookings.map((booking) => `<section class="private-booking"><h2>${esc(booking.title)}</h2><dl>${booking.details.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl></section>`).join("")}<section class="private-booking"><h2>Private Hinweise</h2>${privateData.notes.map((note) => `<p>${esc(note)}</p>`).join("")}</section>` : "";
+    $("#private-status").textContent = t(privateData ? "Privatdaten geladen. Nur in diesem Browserprofil verfügbar; keine Cloud-Synchronisierung." : "Keine Privatdaten geladen.");
+    $("#private-content").innerHTML = privateData ? `<h2>${t("Reisende")}</h2><p>${privateData.travelers.map(esc).join(" · ")}</p>${privateData.bookings.map((booking) => `<section class="private-booking"><h2>${esc(booking.title)}</h2><dl>${booking.details.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl></section>`).join("")}<section class="private-booking"><h2>${t("Private Hinweise")}</h2>${privateData.notes.map((note) => `<p>${esc(note)}</p>`).join("")}</section>` : "";
   }
   function renderPrint() {
-    $("#print-content").innerHTML = `<h1>Indienreise 2026 / 2027</h1><p>03.12.2026–01.01.2027 · Planungsstand ${shortDate(T.updated)}</p><p class="print-warning">Öffentliche Druckansicht ohne Personen- oder Buchungsdaten. Alle Flugzeiten sind Ortszeiten, kein Live-Status. Mumbai-Ankunft ungeklärt. Rückflug am 01.01. um 03:15 Uhr: Transfer bereits am 31.12. abends.</p><h2>Reisetage</h2>${T.days.map(([date, title, , type, fixed, suggestion, important]) => { const stay = stayForDay(date); return `<article class="print-day"><time>${shortDate(date)} · ${esc(weekday(date))}</time><h3>${esc(title)} · ${esc(type)}</h3><p>${esc(fixed)}</p>${stay ? `<p class="print-hotel"><strong>Übernachtung:</strong> ${esc(stay.name)}</p>` : ""}<p><strong>Wichtig:</strong> ${esc(important)}</p><p><strong>Optional:</strong> ${esc(suggestion)}</p></article>`; }).join("")}<h2>Flüge · alle Zeiten lokal</h2>${T.flights.map((flight) => `<article class="print-flight"><strong>${esc(flight.number)} · ${esc(flight.fromName)} → ${esc(flight.toName)}</strong><p>Abflug: ${esc(dateTime(flight.departure, flight.fromZone))} · Ankunft: ${esc(flightArrival(flight))}</p><p>Terminals: ${esc(flight.fromTerminal || "offen")} → ${esc(flight.toTerminal || "offen")}. ${esc(flight.baggage)}</p><p>${esc(flight.note)}</p></article>`).join("")}<h2>Unterkünfte</h2>${T.stays.map((stay) => `<article class="print-day"><h3>${esc(stay.name)}</h3><p>${shortDate(stay.start)}–${shortDate(stay.end)} · ${stay.nights} Nacht/Nächte · gebucht</p><p>${esc(stay.address || stay.area)}. ${esc(stay.note)}</p><p>Individuelle Check-in-/Check-out-Zeiten, Zimmer, Verpflegung und Kontakte offen.</p></article>`).join("")}<h2>Offene Einzelheiten</h2>${T.tasks.map(([, title, note]) => `<p>□ <strong>${esc(title)}</strong>: ${esc(note)}</p>`).join("")}`;
+    $("#print-content").innerHTML = `<h1>${t("Indienreise 2026 / 2027")}</h1><p>${shortDate(T.start)}–${shortDate(T.end)} · ${t("Planungsstand")} ${shortDate(T.updated)}</p><p class="print-warning">${t("Öffentliche Druckansicht ohne Personen- oder Buchungsdaten. Alle Flugzeiten sind Ortszeiten, kein Live-Status. Mumbai-Ankunft ungeklärt. Rückflug am 01.01. um 03:15 Uhr: Transfer bereits am 31.12. abends.")}</p><h2>${t("Reisetage")}</h2>${T.days.map(([date, title, , type, fixed, suggestion, important]) => { const stay = stayForDay(date); return `<article class="print-day"><time>${shortDate(date)} · ${esc(weekday(date))}</time><h3>${esc(title)} · ${esc(type)}</h3><p>${esc(fixed)}</p>${stay ? `<p class="print-hotel"><strong>${t("Übernachtung:")}</strong> ${esc(stay.name)}</p>` : ""}<p><strong>${t("Wichtig:")}</strong> ${esc(important)}</p><p><strong>${t("Optional:")}</strong> ${esc(suggestion)}</p></article>`; }).join("")}<h2>${t("Flüge · alle Zeiten lokal")}</h2>${T.flights.map((flight) => `<article class="print-flight"><strong>${esc(flight.number)} · ${esc(flight.fromName)} → ${esc(flight.toName)}</strong><p>${t("Abflug:")} ${esc(dateTime(flight.departure, flight.fromZone))} · ${t("Ankunft:")} ${esc(flightArrival(flight))}</p><p>${t("Terminals:")} ${esc(flight.fromTerminal || t("offen"))} → ${esc(flight.toTerminal || t("offen"))}. ${esc(flight.baggage)}</p><p>${esc(flight.note)}</p></article>`).join("")}<h2>${t("Unterkünfte")}</h2>${T.stays.map((stay) => `<article class="print-day"><h3>${esc(stay.name)}</h3><p>${shortDate(stay.start)}–${shortDate(stay.end)} · ${nights(stay.nights)} · ${t("gebucht")}</p><p>${esc(stay.address || stay.area)}. ${esc(stay.note)}</p><p>${t("Individuelle Check-in-/Check-out-Zeiten, Zimmer, Verpflegung und Kontakte offen.")}</p></article>`).join("")}<h2>${t("Offene Einzelheiten")}</h2>${T.tasks.map(([, title, note]) => `<p>□ <strong>${esc(title)}</strong>: ${esc(note)}</p>`).join("")}`;
   }
 
   document.addEventListener("click", (event) => {
@@ -371,8 +396,14 @@
     const today = indiaDate();
     if (dayFor(today)) { selectedDate = today; renderDay(); }
   });
-  $("#guide-place").innerHTML = T.guides.map((guide) => `<option value="${esc(guide.id)}">${esc(guide.title)}</option>`).join("");
   $("#guide-place").addEventListener("change", (event) => renderGuide(event.target.value));
+  $("#language").addEventListener("change", (event) => {
+    const next = event.target.value;
+    if (!["de", "en"].includes(next)) return;
+    setLanguage(next);
+    renderAll();
+    saveStored(LANGUAGE_KEY, next);
+  });
   document.addEventListener("change", (event) => {
     if (!event.target.matches("[data-check]")) return;
     const nextChecks = { ...checks, [event.target.dataset.check]: event.target.checked };
@@ -383,18 +414,18 @@
     const file = event.target.files[0];
     if (!file) return;
     try {
-      if (file.size > 100000) throw new Error("Die Datei ist größer als 100 KB.");
+      if (file.size > 100000) throw new Error(t("Die Datei ist größer als 100 KB."));
       const candidate = validatePrivate(JSON.parse(await file.text()));
       if (!saveStored(PRIVATE_KEY, candidate)) {
-        $("#private-status").textContent = "Import nicht gespeichert. Browser-Speicher prüfen und erneut importieren.";
+        $("#private-status").textContent = t("Import nicht gespeichert. Browser-Speicher prüfen und erneut importieren.");
         return;
       }
       privateData = candidate;
       storedPrivate = null;
       renderPrivate();
-      $("#private-status").textContent = "Privatdaten erfolgreich lokal importiert. Es wurden keine Daten hochgeladen.";
+      $("#private-status").textContent = t("Privatdaten erfolgreich lokal importiert. Es wurden keine Daten hochgeladen.");
     } catch (error) {
-      $("#private-status").textContent = `Import fehlgeschlagen: ${error instanceof SyntaxError ? "Die Datei enthält kein gültiges JSON." : error.message} Bitte die separate Privatdatei auswählen. Bisherige Daten bleiben unverändert.`;
+      $("#private-status").textContent = t("Import fehlgeschlagen: {error} Bitte die separate Privatdatei auswählen. Bisherige Daten bleiben unverändert.", { error: error instanceof SyntaxError ? t("Die Datei enthält kein gültiges JSON.") : error.message });
     } finally { event.target.value = ""; }
   });
   $("#delete-private").addEventListener("click", () => {
@@ -404,12 +435,19 @@
       storedPrivate = null;
       renderPrivate();
       $("#delete-private").disabled = true;
-      $("#private-status").textContent = "Lokale Privatdaten gelöscht. Die Originaldatei auf deinem Gerät wurde nicht verändert.";
+      $("#private-status").textContent = t("Lokale Privatdaten gelöscht. Die Originaldatei auf deinem Gerät wurde nicht verändert.");
     } catch (error) {
-      notify(`Löschen der Privatdaten fehlgeschlagen (${error.name}). Bitte die Website-Daten in den Browser-Einstellungen löschen.`);
+      notify("Löschen der Privatdaten fehlgeschlagen ({error}). Bitte die Website-Daten in den Browser-Einstellungen löschen.", { error: error.name });
     }
   });
   window.addEventListener("storage", (event) => {
+    if (event.key === LANGUAGE_KEY || event.key === null) {
+      const latest = readStored(LANGUAGE_KEY);
+      if (latest === null || latest === "de" || latest === "en") {
+        setLanguage(latest || "de");
+        renderAll();
+      } else notify("Die gespeicherte Sprache ist ungültig. Bitte Deutsch oder English erneut auswählen.");
+    }
     if (event.key === CHECK_KEY) {
       const latest = readStored(CHECK_KEY);
       if (!latest || (typeof latest === "object" && !Array.isArray(latest) && Object.values(latest).every((value) => typeof value === "boolean"))) {
@@ -421,47 +459,62 @@
       const latest = readStored(PRIVATE_KEY);
       storedPrivate = null;
       try { privateData = latest ? validatePrivate(latest) : null; renderPrivate(); }
-      catch (error) { privateData = null; renderPrivate(); notify(`Privatdaten aus anderer Registerkarte nicht geladen: ${error.message}`); }
+      catch (error) { privateData = null; renderPrivate(); notify("Privatdaten aus anderer Registerkarte nicht geladen: {error}", { error: error.message }); }
     }
   });
-  $("#practical-content").innerHTML = T.practical.map(([title, text]) => `<h3>${esc(title)}</h3><p>${esc(text)}</p>`).join("");
-  $("#sources-content").innerHTML = `<p>Zeiträume und Buchungsstatus durch die Reisenden bestätigt. Hotel-Suchlink-Daten wurden bewusst nicht als Buchungsnachweis übernommen. Guide-Texte sind eigene Zusammenfassungen und Vorschläge, keine übernommenen Werbetexte.</p><ul class="source-list">${T.sources.map((s) => `<li><strong>${s.url ? link(s.url, s.title) : esc(s.title)}</strong><br>${s.checked ? `Abgerufen ${shortDate(s.checked)}` : esc(s.kind)} · ${esc(s.note)}</li>`).join("")}</ul>`;
-  renderDay();
-  renderRoute();
-  renderMap();
-  renderHotels();
-  renderFlights();
-  renderGuide(T.guides[0].id);
-  renderChecks();
-  renderPrivate();
-  renderPrint();
-  showView(location.hash.slice(1));
+  function renderAll() {
+    const guideId = $("#guide-place").value || T.guides[0].id;
+    const stationId = $(".station.is-selected")?.id.slice("station-".length);
+    const expandedHotels = [...document.querySelectorAll(".hotel-facts[open]")].map((details) => details.closest(".hotel-row").id);
+    $("#guide-place").innerHTML = T.guides.map((guide) => `<option value="${esc(guide.id)}">${esc(guide.title)}</option>`).join("");
+    $("#practical-content").innerHTML = T.practical.map(([title, text]) => `<h3>${esc(title)}</h3><p>${esc(text)}</p>`).join("");
+    $("#sources-content").innerHTML = `<p>${t("Zeiträume und Buchungsstatus durch die Reisenden bestätigt. Hotel-Suchlink-Daten wurden bewusst nicht als Buchungsnachweis übernommen. Guide-Texte sind eigene Zusammenfassungen und Vorschläge, keine übernommenen Werbetexte.")}</p><ul class="source-list">${T.sources.map((s) => `<li><strong>${s.url ? link(s.url, s.title) : esc(s.title)}</strong><br>${s.checked ? t("Abgerufen {date}", { date: shortDate(s.checked) }) : esc(s.kind)} · ${esc(s.note)}</li>`).join("")}</ul>`;
+    renderDay();
+    renderRoute();
+    renderMap();
+    renderHotels();
+    renderFlights();
+    renderGuide(guideId);
+    renderChecks();
+    renderPrivate();
+    renderPrint();
+    expandedHotels.forEach((id) => { document.getElementById(id).querySelector("details").open = true; });
+    if (stationId) selectStation(stationId);
+    if (lastNotice) notify(lastNotice.message, lastNotice.values);
+    updateConnection();
+    setOfflineStatus(offlineStatus.message, offlineStatus.values);
+    showView(location.hash.slice(1));
+  }
+  renderAll();
 
   function updateConnection() {
-    $("#connection").textContent = navigator.onLine ? "Online · keine Live-Flugdaten" : "Offline · gespeicherter Reiseplan";
+    $("#connection").textContent = t(navigator.onLine ? "Online · keine Live-Flugdaten" : "Offline · gespeicherter Reiseplan");
   }
   window.addEventListener("online", updateConnection);
   window.addEventListener("offline", updateConnection);
   updateConnection();
+  function setOfflineStatus(message, values) {
+    offlineStatus = { message, values };
+    $("#offline-status").textContent = t(message, values);
+  }
   async function setupOffline() {
-    const status = $("#offline-status");
     if (!("serviceWorker" in navigator) || !["https:", "http:"].includes(location.protocol)) {
-      status.textContent = "Offline-Speicher nur über HTTPS oder localhost verfügbar.";
+      setOfflineStatus("Offline-Speicher nur über HTTPS oder localhost verfügbar.");
       $("#refresh-offline").disabled = true;
       return;
     }
     try {
       const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("Offline-Dateien konnten nicht rechtzeitig geladen werden.")), 20000);
+        const timer = setTimeout(() => reject(new Error(t("Offline-Dateien konnten nicht rechtzeitig geladen werden."))), 20000);
         navigator.serviceWorker.ready.then(() => { clearTimeout(timer); resolve(); }, (error) => { clearTimeout(timer); reject(error); });
       });
-      status.textContent = "Offline bereit";
+      setOfflineStatus("Offline bereit");
       const observeWorker = () => {
         const worker = registration.installing;
         if (worker) worker.addEventListener("statechange", () => {
-          if (worker.state === "installed" && navigator.serviceWorker.controller) status.textContent = "Neuer Offline-Stand verfügbar · einmal neu laden";
-          if (worker.state === "redundant") status.textContent = "Offline-Aktualisierung fehlgeschlagen · erneut versuchen";
+          if (worker.state === "installed" && navigator.serviceWorker.controller) setOfflineStatus("Neuer Offline-Stand verfügbar · einmal neu laden");
+          if (worker.state === "redundant") setOfflineStatus("Offline-Aktualisierung fehlgeschlagen · erneut versuchen");
         });
       };
       registration.addEventListener("updatefound", observeWorker);
@@ -473,13 +526,13 @@
           const worker = registration.installing || registration.waiting;
           if (worker && worker.state !== "activated") {
             await new Promise((resolve, reject) => {
-              const timer = setTimeout(() => reject(new Error("Offline-Aktualisierung dauert zu lange.")), 20000);
+              const timer = setTimeout(() => reject(new Error(t("Offline-Aktualisierung dauert zu lange."))), 20000);
               const changed = () => {
                 if (worker.state === "activated" || worker.state === "redundant") {
                   clearTimeout(timer);
                   worker.removeEventListener("statechange", changed);
                   if (worker.state === "activated") resolve();
-                  else reject(new Error("Offline-Dateien konnten nicht vollständig geladen werden."));
+                  else reject(new Error(t("Offline-Dateien konnten nicht vollständig geladen werden.")));
                 }
               };
               worker.addEventListener("statechange", changed);
@@ -488,12 +541,12 @@
           }
           location.reload();
         } catch (error) {
-          status.textContent = `Offline-Update fehlgeschlagen (${error.name}). Mit Internet erneut versuchen.`;
+          setOfflineStatus("Offline-Update fehlgeschlagen ({error}). Mit Internet erneut versuchen.", { error: error.name });
           $("#refresh-offline").disabled = false;
         }
       });
     } catch (error) {
-      status.textContent = `Offline-Speicher nicht eingerichtet (${error.name}). Über HTTPS öffnen und Browser-Berechtigung prüfen.`;
+      setOfflineStatus("Offline-Speicher nicht eingerichtet ({error}). Über HTTPS öffnen und Browser-Berechtigung prüfen.", { error: error.name });
       $("#refresh-offline").disabled = true;
     }
   }

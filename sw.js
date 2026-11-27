@@ -1,10 +1,10 @@
 "use strict";
 
 // Bei Inhaltsänderungen Version erhöhen, damit alle Dateien zusammen wechseln.
-const VERSION = "india2026-v3";
+const VERSION = "india2026-v6";
 const BASE = new URL("./", self.location.href);
 const CACHE = `${VERSION}-${BASE.pathname}`;
-const FILES = ["./", "./index.html", "./styles.css", "./data.js", "./app.js", "./icon.svg", "./manifest.webmanifest"];
+const FILES = ["./", "./index.html", "./styles.css", "./data.js", "./data-en.js", "./i18n.js", "./app.js", "./icon.svg", "./manifest.webmanifest"];
 const ALLOWED = new Set(FILES.map((file) => new URL(file, BASE).href));
 
 self.addEventListener("install", (event) => {

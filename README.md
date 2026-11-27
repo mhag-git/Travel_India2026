@@ -1,11 +1,11 @@
 # Indienreise 2026 / 2027
 
-Statischer, deutschsprachiger Reisebegleiter ohne Build, Paketinstallation oder Backend.
+Statischer Reisebegleiter auf Deutsch und Englisch ohne Build, Paketinstallation oder Backend.
 
 ## Manuell auf GitHub Pages veröffentlichen
 
 1. Die Dateien aus diesem Ordner direkt in das Stammverzeichnis des Repositorys `TravelPlan_India2026` hochladen, nicht als zusätzlichen Unterordner `github`. Bestehende fremde Dateien vor dem Ersetzen prüfen.
-2. Benötigt werden `index.html`, `styles.css`, `app.js`, `data.js`, `sw.js`, `icon.svg` und `manifest.webmanifest`. `.nojekyll` ebenfalls hochladen, falls die Oberfläche versteckte Dateien anbietet. README, PRODUCT und DESIGN können mit hochgeladen werden.
+2. Benötigt werden `index.html`, `styles.css`, `app.js`, `data.js`, `data-en.js`, `i18n.js`, `sw.js`, `icon.svg` und `manifest.webmanifest`. `.nojekyll` ebenfalls hochladen, falls die Oberfläche versteckte Dateien anbietet. README, PRODUCT und DESIGN können mit hochgeladen werden.
 3. Unter **Settings → Pages → Build and deployment** die Quelle **Deploy from a branch** auswählen, den verwendeten Branch (z. B. `main`) und **/(root)** speichern. Sollte Pages für das Konto/Repository nicht verfügbar sein, zunächst dessen Berechtigungen und Tarif prüfen.
 4. Nach erfolgreicher Bereitstellung lautet die erwartete Adresse: `https://mhag-git.github.io/TravelPlan_India2026/`. Maßgeblich ist die URL, die GitHub unter Pages anzeigt.
 5. Website auf jedem Reisegerät einmal mit Internet öffnen, „Offline bereit“ abwarten, bei Bedarf Privatdatei importieren und anschließend im Flugmodus testen.
@@ -21,6 +21,14 @@ python -m http.server 8080 --bind 127.0.0.1
 ```
 
 Danach `http://127.0.0.1:8080/` öffnen. Zum Beenden im Terminal Strg+C drücken.
+
+## Sprache wechseln
+
+Im Kopfbereich unter **Sprache / Language** zwischen **Deutsch** und **English** umschalten. Standard ist Deutsch; die Auswahl wird auf diesem Gerät im Browser gespeichert und beim nächsten Öffnen wiederhergestellt. Ist der Browser-Speicher gesperrt, funktioniert der Wechsel für die aktuelle Sitzung mit sichtbarem Speicherhinweis.
+
+Die Auswahl gilt für Navigation, Tagesplan, Route, Unterkünfte, Flüge, Ortsguides einschließlich Restaurant- und Shoppingtipps, Karte, Aufgaben, Quellen, Hinweise und Druckansicht. Datum und Wochentage verwenden deutsche bzw. britisch-englische Formate; Flugzeiten bleiben unverändert in der jeweiligen Flughafen-Zeitzone. Ausgewählter Tag, Ort, Kartenstation und Checklisten bleiben beim Wechsel erhalten. Beide Sprachen sind im Offline-Paket enthalten; es wird kein Übersetzungsdienst aufgerufen.
+
+Importierte Privatdaten werden nicht übersetzt oder verändert. Namen, Buchungscodes, Ticketangaben und eigene Notizen bleiben exakt in der Originalsprache; nur die umgebende Bedienoberfläche wechselt.
 
 ## Privatdatei
 
@@ -51,9 +59,15 @@ Erlaubte `journey`-Werte: `outbound`, `goa-blr`, `blr-cok`, `return`. Keine Doku
 ## Daten pflegen
 
 - `data.js`: öffentliche Route, Unterkünfte, Kartenkoordinaten (`atlas`, ungefähr), Flüge, Tagesvorschläge, Aufgaben, Packliste und Quellen.
-- `app.js`: Darstellung, lokale Checklisten und Privatdatenimport.
+- `data-en.js`: englische Anzeigeinhalte, überwiegend über dieselben IDs bzw. Tagesdaten zugeordnet. Guide-Einträge und praktische Hinweise haben dieselbe Reihenfolge wie in `data.js`; beim Hinzufügen oder Umordnen beide Dateien anpassen. Technische Daten, Links, Flugnummern, Koordinaten und Karten-Suchziele stammen unverändert aus `data.js`.
+- `i18n.js`: englische Oberflächentexte und Zusammenführung der Sprachdaten. Deutsche Texte sind die Schlüssel. Bei Änderungen an deutscher Bedienoberfläche auch die zugehörige Übersetzung anpassen; unveränderte Eigennamen benötigen keinen Eintrag.
+- `app.js`: Darstellung, Sprachwahl, lokale Checklisten und Privatdatenimport.
 - `styles.css`: responsive Gestaltung und ausschließlich öffentliche Druckansicht.
-- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v3`, beim nächsten Mal `india2026-v4`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
+- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v6`, beim nächsten Mal `india2026-v7`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
+
+Die Restauranttipps stehen in `data.js` unter `guides` → `kochi` als Einträge mit „Restauranttipp“. Jede Kartensuche enthält die konkrete Filiale. Betreiberseiten und ergänzende Restaurantverzeichnisse stehen unter `sources`; Öffnungszeiten, Preise und Tischverfügbarkeit werden nicht als bestätigt übernommen.
+
+Die Shoppingtipps stehen unter `guides` → `bengaluru`: Nuvrah (12, Kasturba Cross Road), Saundh (Shop No. 171, Commercial Street) und die vermutlich mit „Commercial Road“ gemeinte Commercial Street als Einkaufsgebiet. Adressen, Kartensuchen und Quellen sind hinterlegt; die Tipps bleiben optional und ändern keine Hochzeitstermine. Adressrecherche: 27.11.2026; Öffnung und Warenbestand vor Ort prüfen.
 
 Flugdaten enthalten den vollständigen Zeitpunkt einschließlich UTC-Offset und die jeweilige Flughafen-Zeitzone. **Keine Ortszeiten ohne Anpassung des Offsets ändern.** Bei AI 2028 ist `arrival` absichtlich `null`; zwei mögliche Ankunftszeiten stehen unter `arrivalCandidates`. Erst nach eindeutiger Klärung `arrival` setzen und Hinweise, Aufgaben sowie Tagesplan anpassen.
 
@@ -61,7 +75,7 @@ Die Website lädt keine fremden Bilder, Schriftarten, Karten oder Analysedienste
 
 ## Datenstand und offene Angaben
 
-Stand 18.10.2026. Quelle: lokal ausgewertete Excel und vier Flug-PDFs; Aufenthaltszeiträume und Buchungsstatus wurden von den Reisenden bestätigt. Alle Unterkünfte und Bodentransfers sind organisiert, deren Einzelheiten fehlen teils.
+Reise- und Buchungsdaten: Stand 18.10.2026. Quelle: lokal ausgewertete Excel und vier Flug-PDFs; Aufenthaltszeiträume und Buchungsstatus wurden von den Reisenden bestätigt. Alle Unterkünfte und Bodentransfers sind organisiert, deren Einzelheiten fehlen teils. Ergänzung vom 27.11.2026: empfohlene Restaurants in Kochi recherchiert und im Ortsguide ergänzt, einschließlich Fort Paragon, der drei Chef-Pillai-Restaurants, Paragon LuLu Mall, Salkara Athani, Arippa MG Road und Palaaram Kadavanthra. Andere Reisedaten wurden dabei nicht neu verifiziert.
 
 Offen: gültige Mumbai-Ankunft (09:15/09:40), internationale Freigepäckgrenzen, nicht genannte Terminals, Hotelbuchungsleistungen und Kontakte, Hausbootanbieter/Anleger sowie Abholzeiten. Guide-Vorschläge sind keine Buchungen und keine bestätigten Öffnungszeiten. Genaue Hoteladressen wurden nicht erfunden; Kartensuchen müssen mit den Gastgebern abgeglichen werden.
 

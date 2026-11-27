@@ -1,0 +1,228 @@
+"use strict";
+
+// English display content only. Dates, flight numbers, links and map targets stay in data.js.
+window.TRIP_EN = {
+  sources: {
+    excel: { title: "Itinerary spreadsheet", kind: "Reviewed locally", note: "Daily route and accommodation names. The original file is not published." },
+    confirmation: { title: "Four flight confirmations", kind: "Reviewed locally", note: "Booking details from the supplied documents; not live flight information." },
+    owner: { title: "Confirmed by the travellers", kind: "18 Oct 2026", note: "Stay dates confirmed; all accommodation, the boat night and ground transfers arranged. Some details remain outstanding." },
+    kochi: { note: "Local information on history, sights and ferries." },
+    munnar: { note: "Tea growing, the Tea Museum, Eravikulam and Mattupetty." },
+    periyar: { title: "Periyar Tiger Reserve · official portal", note: "Official booking portal for boat trips and nature programmes. Specific dates and age limits are not confirmed." },
+    alappuzha: { note: "Backwaters, houseboats, village visits and canals." },
+    goa: { note: "Official tourism portal. Excursions in this guide are our own suggestions, not confirmed tour operator offers." },
+    bengaluru: { note: "Official state tourism portal. Opening hours for the suggested city sights have not been verified." },
+    abad: { note: "Official accommodation website: heritage hotel in Fort Kochi with Food Mill restaurant; does not confirm what your booking includes." },
+    reen: { note: "Official accommodation website: property in a plantation setting. Booked room category unknown." },
+    kyna: { note: "Official accommodation website: Kainakary on Vembanad Lake." },
+    flora: { note: "Official website describes the location opposite Kochi airport and airport transfers; explicitly confirm your own transfer." },
+    "chef-pillai": { note: "The official hotel website confirms Restaurant Chef Pillai at Le Méridien Kochi in Maradu and its South Indian cuisine." },
+    meen: { note: "Restaurant directory: third floor, Forum Mall, Nettoor / Marad, Kochi. Not operator confirmation of current availability." },
+    "united-coconut": { note: "Restaurant directory: fourth floor, Centre Square Mall, Rajaji Junction, MG Road, Kochi; Kerala and South Indian food." },
+    "paragon-menu": { title: "Paragon · food & menu", note: "Official website: Malabar cuisine, biriyani, fish dishes and vegetarian dishes. Menus may differ by branch." },
+    "paragon-locations": { title: "Paragon · Kochi branches", note: "Official contact page lists Fort Paragon at the Cochin Club, St. Francis Church Road, Fort Kochi, and Paragon Lulu Mall Cochin in Edappally." },
+    salkara: { title: "Salkara · Malabar cuisine", note: "Official website of Paragon Group brand Salkara (recommended as “Salkaara”). The Athani branch is not separately confirmed there." },
+    "salkara-athani": { note: "Restaurant directory lists National Highway 544 / Airport Road, Athani, and links to Salkara as the operator website. Confirm the branch before travelling." },
+    arippa: { note: "Restaurant directory for the Mahatma Gandhi Road branch in Ernakulam South; mentions Kerala porotta, curries and biriyani. Not an official menu." },
+    palaaram: { title: "Palaaram · food & branches", note: "Official website: Malabar cuisine, traditional snacks and sweets; branches in Kadavanthra (Jawahar Nagar), Kakkanad and North Paravur." },
+    nuvrah: { title: "Nuvrah · official store", note: "Operator website lists 12, Kasturba Cross Road, Shanthala Nagar, Ashok Nagar, Bengaluru 560001. Multi-designer fashion, occasion wear, jewellery and accessories; ask about stock and consultations before visiting." },
+    saundh: { note: "Official branch page confirms Shop No. 171, Commercial Street, Bengaluru, Karnataka 560001. Do not confuse it with the other Bengaluru branches." },
+    "commercial-street": { title: "Commercial Street · shopping area", note: "Private shopping directory, not a tourism authority: Commercial Street, Tasker Town, Shivajinagar, Bengaluru 560001. “Commercial Road” is interpreted here as probably meaning Commercial Street. Travel times, prices and opening hours from this directory are not used." }
+  },
+  stays: {
+    goa: { area: "Agonda, South Goa", note: "Take time to settle in after the long journey. For the next flight, go to Dabolim (GOI), not Mopa (GOX)." },
+    bengaluru: { area: "North of Bengaluru, airport area", note: "Map destination taken from the spreadsheet link. Do not assume a fixed airport journey time. Keep 8, 9 and 10 December free for the wedding." },
+    kochi: { note: "Historic building in Fort Kochi. Food Mill is the property's restaurant; meals are not documented as included in your booking." },
+    munnar: { area: "Munnar region, Kerala; confirm the exact location", note: "Check the location with your hosts before excursions: mountain road distances are not the same as distances on a map." },
+    periyar: { note: "Cardamom and pepper plantation setting according to the operator. Check the distance to the specific park meeting point with your driver beforehand." },
+    kyna: { address: "East Kainakary P.O., Alappuzha, Kerala 688501, India", note: "Address from the spreadsheet; the accommodation website supports the Kainakary location on Vembanad Lake. Confirm the arrival route and any boat access." },
+    boat: { name: "Overnight boat stay", area: "Backwaters near Alappuzha; jetty to be confirmed", note: "Booked according to the travellers. Operator, boat name, jetty, boarding time, route, meals and safety equipment are not documented." },
+    marari: { note: "Hotel name confirmed. The different Booking search link is not used as evidence of the booked accommodation." },
+    flora: { area: "Opposite Cochin International Airport, Kochi", note: "Short hotel stay before the overnight flight. Explicitly confirm the transfer to COK Terminal 3, late-night check-out and wake-up call. Do not infer your transfer entitlement from the website alone." }
+  },
+  atlas: {
+    munnar: { open: "Exact homestay location not confirmed; the marker shows the Munnar region." },
+    boat: { label: "Houseboat", open: "Jetty and route unconfirmed; the marker only shows the backwater area near Alappuzha." },
+    flora: { label: "Airport hotel" }
+  },
+  journeys: {
+    outbound: { title: "Outbound · Munich → Goa", note: "Stuttgart → Munich is arranged according to the travellers; pick-up time and transport type are missing. Frankfurt connection: 1 hr 20 min. Mumbai: 1 hr 50 min or 2 hr 15 min depending on the correct arrival time; confirm immigration, baggage and terminal changes with the airline." },
+    "goa-blr": { note: "Dabolim airport (GOI), not Mopa (GOX). Goa terminal not specified. Documented check-in deadline: 60 minutes before departure, at 18:15. This is not a recommended airport arrival time." },
+    "blr-cok": { note: "Both airports are listed as Terminal 1 in the document. Documented check-in deadline: 11:40; arrive much earlier and agree a buffer with your driver." },
+    return: { title: "Return · Kochi → Frankfurt", note: "Travel to the airport on the evening of 31 December. The confirmation recommends checking in at least 3 hours before departure: be at the airport by 00:15 on 1 January at the latest. Kuwait connection: 2 hr 25 min. Frankfurt → Stuttgart is arranged; details missing. The flight destination in the document is Frankfurt, not Stuttgart." }
+  },
+  flights: {
+    lh115: { fromName: "Munich", baggage: "Not specified in the supplied schedule-change document.", note: "Schedule change dated 5 October 2026; check terminal and baggage allowance with the airline." },
+    ai2028: { baggage: "Not specified in the supplied schedule-change document.", note: "Arrival the following day. The change document contains both 09:15 and 09:40; neither is assumed correct without verification." },
+    ai2841: { baggage: "Not specified in the supplied schedule-change document.", note: "Arrival in South Goa on 4 December. Hotel transfer to Agonda is arranged; details outstanding." },
+    "6e6163": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Seats and ordered meals are shown in the private section after importing private data." },
+    "6e703": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Seats not assigned in the document; check selection before departure." },
+    ku358: { toName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Document mentions breakfast / meal without individual choices. Plan the airport transfer for 31 December." },
+    ku171: { fromName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Frankfurt Terminal 3 according to the booking document; check the current terminal before travelling." }
+  },
+  transfers: {
+    "2026-12-03": { title: "Stuttgart → Munich Airport", note: "Arranged; transport type, departure and meeting point not documented." },
+    "2026-12-04": { title: "Dabolim Airport → Agonda", note: "Arranged; driver, pick-up point and journey time outstanding." },
+    "2026-12-07": { title: "Agonda → Dabolim / Bengaluru Airport → hotel", note: "Arranged; both pick-up times and driver contacts missing." },
+    "2026-12-11": { title: "Hotel → Bengaluru Airport / Kochi Airport → Fort Kochi", note: "Arranged; departure time and meeting points missing." },
+    "2026-12-14": { duration: "About 4 hours according to the itinerary", note: "Unverified planning estimate, not a guaranteed transfer time. Allow for breaks and mountain roads." },
+    "2026-12-17": { duration: "About 3 hours according to the itinerary", note: "Unverified planning estimate; allow for actual hotel locations and traffic." },
+    "2026-12-21": { note: "Arranged. The spreadsheet entry “4 h” is on 20 December without a clear assignment and is not treated as a confirmed journey time." },
+    "2026-12-25": { title: "Kyna → houseboat jetty", duration: "About 30 minutes according to the itinerary", note: "Planning estimate can only be checked once the jetty is known. Operator and boarding time missing." },
+    "2026-12-26": { title: "Houseboat jetty → Marari", note: "Arranged; disembarkation point and pick-up time missing." },
+    "2026-12-31": { duration: "Marari → airport area about 2.5 hours according to the itinerary", note: "Unverified planning estimate without traffic buffer. Confirm the separate late-night hotel-to-airport transfer and arrival for check-in by 00:15 on 1 January at the latest." },
+    "2027-01-01": { note: "Arranged; transport type and onward journey time missing." }
+  },
+  days: {
+    "2026-12-03": ["Setting off for India", "Flight day", "The journey starts in Munich. Fly via Frankfurt and Mumbai to Goa; arrival in India is tomorrow.", "No extra appointments. Keep documents and overnight-flight essentials handy.", "Confirm Stuttgart–Munich transport and sufficient airport buffer."],
+    "2026-12-04": ["Arriving in Agonda", "Arrival", "Mumbai–Dabolim flight 11:30–12:45, then the arranged transfer to your accommodation.", "After check-in and a rest, take a short beach walk if you have the energy.", "Confirm immigration, the connection and baggage handling in Mumbai with the airline."],
+    "2026-12-05": ["A day by the sea", "Relaxation", "Get to know Agonda at an easy pace without long journeys.", "Beach in the morning, shade and a rest at midday, an early dinner.", "Check swimming conditions locally; stay on shore if currents are unclear."],
+    "2026-12-06": ["Exploring South Goa", "Free day", "Time for a small excursion or another beach day.", "Optionally visit Palolem; arrange the journey and return with your driver.", "Pack for tomorrow's flight and confirm pick-up for Dabolim."],
+    "2026-12-07": ["From Goa to Bengaluru", "Flight day", "IndiGo 6E 6163: Dabolim 19:15 → Bengaluru 20:25. Then continue to Clarks Inn.", "Keep the morning relaxed. Arrange check-out and luggage storage with the hotel.", "GOI is Dabolim, not Mopa. Ticketed check-in deadline 18:15; arrive earlier."],
+    "2026-12-08": ["Time for the wedding", "Wedding", "Keep the day free for wedding events.", "Only if there is a free window: a nearby walk or café.", "Venue, start time, dress code and return transfer are missing from the plan."],
+    "2026-12-09": ["Celebrating together", "Wedding", "No fixed sightseeing plans.", "Consider a city visit only with a genuinely free half-day; otherwise stay near the accommodation.", "City traffic can take a long time. Avoid tight schedules between excursions and celebrations."],
+    "2026-12-10": ["Celebrating & looking ahead", "Wedding", "Last wedding day before the flight to Kerala.", "Rest and prepare luggage between events.", "Confirm tomorrow morning's driver and Terminal 1."],
+    "2026-12-11": ["Hello, Fort Kochi", "Flight day", "IndiGo 6E 703: Bengaluru 12:40 → Kochi 13:45. Transfer to Abad Dutch Bungalow.", "After arrival, just a short walk near the hotel and dinner.", "Bengaluru check-in deadline according to the ticket: 11:40; allow an extra buffer."],
+    "2026-12-12": ["Stories of Fort Kochi", "Culture", "A compact day in the historic district.", "Combine St. Francis Church, the lanes and Chinese fishing nets; sit out the midday heat in a café.", "Only visit interiors after checking current opening hours."],
+    "2026-12-13": ["Mattancherry & Kerala food", "Culture & food", "Time for Mattancherry and deliberately slow exploring.", "Palace and synagogue quarter subject to opening; optional Kathakali performance in the evening.", "Check performance times, opening and age-appropriate duration beforehand; nothing is booked for this."],
+    "2026-12-14": ["From the sea to the hills", "Transfer", "Arranged Kochi–Munnar drive; estimated four hours without a guaranteed buffer.", "Only make a viewpoint stop en route if there is time and a safe place to stop.", "Allow for winding roads, breaks and an extra layer of clothing."],
+    "2026-12-15": ["Tea & mountain air", "Nature", "Discover Munnar with a short, flexible outing.", "Tea Museum if open, then a permitted walk with views of the tea-growing areas.", "Do not enter plantations without permission; confirm tours and opening locally."],
+    "2026-12-16": ["A green day", "Nature", "One main destination is enough: Eravikulam or Mattupetty.", "Choose just one route and leave time for a rest at the accommodation.", "Check tickets, access, weather and walking distances beforehand; no hike is booked."],
+    "2026-12-17": ["On to Thekkady", "Transfer", "Arranged Munnar–Periyar drive; estimated three hours.", "Relax in the plantation setting after arrival at Reen Resorts.", "Check official meeting points and age rules for nature programmes."],
+    "2026-12-18": ["Periyar from the water", "Nature", "Optional official boat trip in the reserve.", "Book only with suitable tickets and conditions; keep the afternoon relaxed.", "Wildlife sightings are not guaranteed. Check suitable life jackets and age eligibility."],
+    "2026-12-19": ["Spices & green paths", "Nature & food", "Time for a short spice tour or a free day.", "Choose a reputable short plantation tour without sales pressure.", "Do not plan long treks or bamboo rafting without checking age, safety and fitness requirements."],
+    "2026-12-20": ["A day without rushing", "Relaxation", "A buffer for weather, a cancelled excursion or simply relaxing.", "A short walk agreed with your hosts, or a pool or reading break.", "Confirm pick-up for Kainakary. The spreadsheet note “4 h” is not clearly assigned."],
+    "2026-12-21": ["To the backwaters", "Transfer", "Arranged drive from Periyar to Kyna Backwaters in Kainakary.", "Settle in, enjoy the lakeside and leave tomorrow open.", "The first night at Kyna is confirmed for 21 December. Agree the arrival route with your driver."],
+    "2026-12-22": ["Life by the water", "Relaxation", "A quiet day on Vembanad Lake.", "A short accompanied canal trip only with suitable safety equipment; otherwise stay on shore.", "Check the boat type, life jackets and boarding arrangements before booking."],
+    "2026-12-23": ["Discovering Kainakary", "Culture & nature", "Short outings rather than a big excursion.", "A guided village walk, local food and a long midday break.", "Respect private property and ask permission before photographing people."],
+    "2026-12-24": ["Christmas on the backwaters", "Relaxation", "Deliberately keep the day free.", "Agree meals with Kyna beforehand; join local celebrations only where appropriate and welcome.", "Confirm the operator, jetty, boarding and meals for tomorrow's boat night."],
+    "2026-12-25": ["A night on the water", "Overnight boat stay", "Move onto the booked boat. The operator and specific arrangements are still missing.", "The cruise itself is the programme; do not make fixed plans for extra excursions.", "Confirm life jackets, secure railings, supervision near water, route and emergency contact."],
+    "2026-12-26": ["From boat to beach", "Transfer", "After leaving the boat, take the arranged transfer to Marari Dreamz.", "Settle in at leisure, then take a short walk near the beach.", "Jetty, disembarkation time and pick-up are still missing."],
+    "2026-12-27": ["Marari without a clock", "Relaxation", "Beach, shade and plenty of free time.", "Walk in the morning or late afternoon; rest at midday.", "Watch currents and surf; this guide does not establish a safe swimming spot."],
+    "2026-12-28": ["Coast & Kerala food", "Food & relaxation", "A relaxed day without a long drive.", "Optionally arrange a cooking class or shared meal through your hosts.", "Agree availability and food beforehand; no activity is booked."],
+    "2026-12-29": ["One more discovery", "Free day", "Room for a small excursion or simply the sea.", "A short visit to Alappuzha if you feel like it; otherwise enjoy the beach and accommodation.", "Check journey time with your driver and leave enough breaks."],
+    "2026-12-30": ["Letting the holiday wind down", "Relaxation", "Last full day in Marari.", "Swim only in safe conditions, enjoy a favourite meal and leave time to pack.", "Check return-flight status, baggage and all transfers for tomorrow."],
+    "2026-12-31": ["An easy lead-in to the night flight", "Transfer & departure", "Arranged drive to Flora Airport Hotel; estimated 2.5 hours from Marari. Continue to COK Terminal 3 later.", "Use the hotel for a rest, shower and early packing. Do not plan a late New Year's Eve event.", "Be at the airport by 00:15 on 1 January at the latest; schedule the transfer for the evening of 31 December."],
+    "2027-01-01": ["Home via Kuwait", "Return flight", "KU 358: Kochi 03:15 → Kuwait 06:20. KU 171: Kuwait 08:45 → Frankfurt 12:45. All times local.", "After arrival, take the arranged onward journey to Stuttgart.", "The flight ends in Frankfurt; ground-transfer details are not documented."]
+  },
+  guides: {
+    goa: {
+      title: "Agonda & South Goa", subtitle: "Time to settle in.", intro: "Three nights between the journey and the wedding. Agonda is your base; short trips and flexible beach days fit better than touring all of Goa.", tip: "One outing a day is enough. Palolem is an option, not a must.",
+      items: [
+        ["Early morning in Agonda", "Beach · flexible", "A walk along the beach, then breakfast and a rest. Enter the water only in safe conditions."],
+        ["A visit to Palolem", "Optional · arrange transport", "Discover another bay and have lunch there. Arrange the return in good time; do not assume a fixed journey time."],
+        ["Dinner in Agonda", "Food · no fixed time", "Try Goan fish curry or a vegetarian version; ask for mild spice and check for fish bones."]
+      ],
+      food: "Goan rice and curry, freshly cooked fish or vegetables. Say “less spicy” before ordering; when unsure, choose freshly cooked food that is thoroughly heated.", practical: "The flight to Bengaluru leaves from GOI/Dabolim. GOX/Mopa is a different airport. Check tours and opening hours locally."
+    },
+    bengaluru: {
+      subtitle: "The wedding sets the pace.", intro: "Three days are reserved for the celebrations. Your accommodation is in the airport area; city sights are not spontaneous walks from the hotel.", tip: "Only go into the city with a genuinely free time window. Plan the outward and return journeys together.",
+      items: [
+        ["A break near the accommodation", "First choice · close by", "Ask about a nearby café or suitable walking route. Save your energy for the wedding."],
+        ["Lalbagh Botanical Garden", "Optional · allow plenty of time", "A city destination for a sufficiently large free window. Check transport, current opening and a suitable walking distance first."],
+        ["Cubbon Park", "Optional · not in addition to Lalbagh", "Consider a green stop during an already-planned city visit. Do not squeeze both parks into a busy wedding day."],
+        ["Nuvrah · Kasturba Cross Road", "Shopping tip · designer & occasion wear", "Operator's address: 12, Kasturba Cross Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560001, India. Multi-designer store with festive and contemporary fashion, jewellery and accessories. For wedding clothing, ask about sizes, ready-to-buy pieces and alterations beforehand; do not assume quick completion."],
+        ["Saundh · Commercial Street", "Shopping tip · Indian everyday & occasion wear", "Address on the official branch page: Shop No. 171, Commercial Street, Bengaluru, Karnataka 560001, India. Contemporary Indian clothing such as kurta sets, sarees and co-ords. Ask the branch about its women's or men's selection; website listings do not guarantee stock."],
+        ["Commercial Street · shopping stroll", "Shopping tip · Tasker Town / Shivajinagar", "“Commercial Road” probably means the shopping street Commercial Street: Commercial Street, Tasker Town, Shivajinagar, Bengaluru, Karnataka 560001, India. A street with many shops, not one store address; Saundh is already here. Browse clothing, fabrics, shoes and jewellery as you wish. Agree a return pick-up point and leave enough time before the wedding."]
+      ],
+      food: "Dosa, idli or a South Indian thali make a good introduction. Chutneys and sambar can be spicy; agree portions and spice levels.", practical: "Wedding venues, start times and dress codes are missing. No city activity takes priority over the wedding programme. All three shopping tips are in the city, not by the airport hotel. Visit only with enough free time; allow traffic buffers both ways. Saundh and Commercial Street can be treated as one shopping area; Nuvrah is a separate location. Addresses researched on 27 November 2026; check opening, consultations and stock before travelling. Plan for Terminal 1 on 11 December."
+    },
+    kochi: {
+      subtitle: "History within easy reach.", intro: "Your base is Abad Dutch Bungalow in Fort Kochi. Two full days leave time for lanes, historic places, local food and a longer midday rest.", tip: "Split Fort Kochi and Mattancherry across two days; not every sight needs an interior visit.",
+      items: [
+        ["Fort Kochi on foot", "Culture · split as you wish", "Combine the lanes, St. Francis Church and Chinese fishing nets. Visit interiors only when opening is confirmed."],
+        ["Mattancherry", "Culture · a separate half-day", "Explore the palace and synagogue quarter subject to opening. Respect religious rules and photography restrictions."],
+        ["Discovering Kathakali", "Optional · check reservations", "Arrange a performance through a reputable provider. Ask about duration and any make-up demonstration beforehand."],
+        ["A ferry for a different perspective", "Optional · timetable unconfirmed", "Only with a suitable service, weather and manageable crowds. No specific route or departure is planned."],
+        ["Fort Paragon · Cochin Club", "Restaurant tip · in Fort Kochi itself", "St. Francis Church Road, inside the Cochin Club. Paragon's official contact page lists this branch in the historic district. An option for a Fort Kochi day; ask about Malabar dishes, biriyani or fish. Confirm access for non-members and a table beforehand."],
+        ["Restaurant Chef Pillai · Le Méridien", "Restaurant tip · Maradu, mainland", "South Indian cuisine at Le Méridien Kochi in Maradu, confirmed by Marriott. Suits a deliberately planned lunch or dinner with its own transport, not a short walk from Dutch Bungalow. Ask the restaurant about a table and current menu."],
+        ["Meen by Chef Pillai · Forum Mall", "Restaurant tip · Nettoor / Maradu, mainland", "Third floor of Forum Mall in Nettoor / Marad according to the restaurant directory. Focus on Kerala cuisine and seafood. A separate restaurant, not Chef Pillai at Le Méridien. Check the specific branch and fish selection before visiting."],
+        ["United Coconut by Chef Pillai · Centre Square", "Restaurant tip · MG Road, Ernakulam", "Fourth floor of Centre Square Mall at Rajaji Junction, MG Road. Kerala and South Indian cuisine according to the restaurant directory. Combine with an already-planned mainland visit; allow travel both ways from Fort Kochi."],
+        ["Paragon · LuLu Mall", "Restaurant tip · Edappally, mainland", "Another officially listed Paragon branch at LuLu Mall, Edappally. Choose biriyani, fish or vegetarian dishes from the current menu. Useful if going to Edappally anyway; Fort Paragon is the closer alternative for a short Fort Kochi day."],
+        ["Salkara (Salkaara) · Athani", "Restaurant tip · Airport Road / NH 544", "The recommendation “Salkaara” is listed as Salkara, a Paragon Group brand serving Malabar cuisine. The restaurant directory places this branch on Airport Road / NH 544 in Athani. Better suited to a suitable airport transfer than an outing from Fort Kochi. Confirm the branch and stop with your driver; do not sacrifice airport buffer on the return day."],
+        ["Arippa · MG Road", "Restaurant tip · Ernakulam South, mainland", "Branch on Mahatma Gandhi Road in Ernakulam South according to the restaurant directory. Kerala porotta with curry or biriyani are possible choices; ask about spice levels and vegetarian options. Select this branch in Maps, not another Arippa location."],
+        ["Palaaram · Kadavanthra", "Restaurant tip · Jawahar Nagar, mainland", "The official website lists the Jawahar Nagar, Kadavanthra branch and others in Kakkanad and North Paravur. Malabar food, traditional snacks and sweets. For your Kochi stay, search specifically for Kadavanthra; branches are not interchangeable destinations."]
+      ],
+      food: "Try appam with stew, Kerala meals or freshly cooked fish. The restaurant tips beside or above this section come from your recommendations; locations and cuisines were researched on 27 November 2026 (sources below). Except for Fort Paragon, the listed branches are outside Fort Kochi: allow travel both ways and do not fit them all into two days. Check opening hours, menus, prices and reservations before visiting. Food Mill at Dutch Bungalow remains a convenient option, but is not confirmed as included in your booking.", practical: "The airport and Fort Kochi are not close together. Allow a transfer buffer. Church and other religious visiting hours may differ from tourist expectations."
+    },
+    munnar: {
+      subtitle: "Tea hills, not a to-do list.", intro: "This mountain region means tea, cooler air and winding roads. With two full days, choose one manageable main destination a day rather than many distant viewpoints.", tip: "Check your accommodation's location first. A short distance on the map can take a long time in the hills.",
+      items: [
+        ["Tea Museum", "Culture · check opening", "An introduction to tea-growing history. Ask about tours and duration beforehand; the visit is not booked."],
+        ["Eravikulam National Park", "Nature · check access and tickets", "An option for a nature day. Check opening, walking distances and current rules with official sources; wildlife sightings are not guaranteed."],
+        ["Mattupetty", "Alternative to Eravikulam", "An outing to the reservoir with a few safe stops. A boat trip is neither necessary nor booked."]
+      ],
+      food: "Warm tea, freshly cooked South Indian food and light snacks for the drive. Remember water and short breaks on longer journeys.", practical: "Pack a light jacket and rain protection. Plantations are workplaces, not freely accessible parks. Avoid risky roadside photo stops."
+    },
+    periyar: {
+      subtitle: "Enjoy nature without forcing it.", intro: "Four nights in a plantation setting leave room for an official nature activity, spices and real rest. A reserve is not a zoo: sightings cannot be promised.", tip: "Choose official activities and confirm age rules, meeting point and life jackets before booking.",
+      items: [
+        ["Official boat trip", "Nature · book separately", "Check availability and conditions on the official park portal. A peaceful trip can be worthwhile without a major wildlife sighting."],
+        ["Spice tour", "Optional · choose a short visit", "Learn about cardamom, pepper and other crops with a reputable guide. Do not assume health claims are valid or that purchases are required."],
+        ["Time at Reen Resort", "Relaxation · no extra programme", "A break in green surroundings instead of another drive. Ask your hosts for suitable, permitted walking routes."]
+      ],
+      food: "Discover Kerala dishes with cardamom, pepper and coconut. Ask about spice levels and ingredients beforehand; spice sales are not medical advice.", practical: "Bamboo rafting and longer treks may have age and fitness requirements. Do not book them as family activities without checking; respect park rules and wildlife."
+    },
+    alappuzha: {
+      subtitle: "Finding the rhythm of the water.", intro: "Four nights at Kyna, then one booked boat night. Alappuzha and Alleppey are the same place; your accommodation is in Kainakary in the backwater area.", tip: "Not a boat trip every day: a village walk and time by the lake complement the houseboat night.",
+      items: [
+        ["Exploring Kainakary slowly", "Nature & daily life · guides possible", "Explore the canal landscape on permitted routes. Respect private property and residents' daily lives."],
+        ["Short canal trip", "Optional · safety check", "Only with a suitable boat, safe boarding and an appropriate life jacket. Agree duration and price beforehand."],
+        ["Houseboat night on 25 December", "Booked · details missing", "The cruise itself is the programme. Operator, jetty, route, meals, air conditioning and emergency contact still need to be added."],
+        ["Alappuzha Beach", "Optional · a separate outing", "A coastal visit for a change from the canals. Arrange the drive from Kainakary with your driver; do not assume swimming is possible."]
+      ],
+      food: "Kerala meals, appam and freshly cooked vegetable or fish dishes. Agree Christmas meals and food on board in advance; nothing is documented as included.", practical: "Actively supervise children near water. Check suitable life jackets, railings and the overnight mooring on the houseboat. Never replace an unknown jetty with an arbitrary map result."
+    },
+    marari: {
+      subtitle: "Plan less at the end.", intro: "Five nights for the beach, good food and free time. Excursions are deliberately optional so the last holiday days do not turn into another tour.", tip: "Go out in the morning and late afternoon, with shade in between. Leave enough packing time on 30 December.",
+      items: [
+        ["Beach walks", "Relaxation · flexible", "Short walks rather than a full-day programme. Weather, surf and local advice determine whether swimming is suitable."],
+        ["Getting to know Kerala food", "Optional · ask your hosts", "Ask about a cooking class or shared meal. No class booking or fixed time is confirmed."],
+        ["Alappuzha once more", "Optional · only if you feel like it", "A short city or coastal visit if you want a change. Another quiet beach day is equally worthwhile."]
+      ],
+      food: "Repeat favourite dishes from the trip or try a mild vegetable dish with rice. Check availability and suitable ingredients for cooking classes and restaurant recommendations locally.", practical: "These beach recommendations are our own planning suggestions, not verified operator offers. On 31 December, take the arranged transfer to the airport hotel, then continue to the overnight flight that same evening."
+    },
+    airport: {
+      title: "Kochi before the return flight", subtitle: "New Year is a travel day.", intro: "Flora Airport Hotel is a stop to rest, not a base for more sightseeing. Your flight leaves at 03:15 on 1 January.", tip: "By midnight you should already be in the airport phase. Schedule the transfer for the evening of 31 December.",
+      items: [
+        ["Rest at the airport hotel", "Arranged · confirm the details", "Eat early, organise luggage, shower and rest. Agree a wake-up call and late-night check-out with reception."],
+        ["COK Terminal 3", "Overnight flight · very important", "The confirmation says to be at the airport at least three hours before departure, by 00:15 on 1 January at the latest. Agree an extra safety buffer with your driver."]
+      ],
+      food: "Eat early and keep it light. Do not assume food and drinks will be available at night.", practical: "Airport transfers advertised on the hotel website do not confirm your individual booking entitlement. Firmly agree the terminal, transfer time and baggage beforehand."
+    }
+  },
+  tasks: {
+    mumbai: ["Confirm the correct Mumbai arrival", "AI 2028: 09:15 or 09:40 on 4 December; also clarify the connection procedure, immigration and baggage."],
+    airline: ["Recheck flight times and terminals", "Check with the airlines before departure; this website has no live flight status."],
+    baggage: ["Confirm international baggage allowances", "Specific allowances for the outbound flights and Kuwait Airways are missing. IndiGo ticket: 7 kg cabin and 20 kg checked baggage per person."],
+    "hotel-details": ["Add hotel booking details", "Rooms, meals, addresses, contacts, check-in/check-out and cancellation terms are missing from the supplied sources."],
+    boat: ["Add houseboat details", "Operator, contact, jetty, boarding, route, meals and suitable life jackets."],
+    transfers: ["Confirm arranged transfer details", "Pick-up times, meeting points and driver contacts, including Stuttgart–Munich and Frankfurt–Stuttgart."],
+    night: ["Confirm the night transfer on 31 December", "Flora → COK Terminal 3; at the airport by 00:15 on 1 January at the latest. Agree a wake-up call and late-night check-out."],
+    wedding: ["Add the wedding programme", "Venues, times, clothing and transfers for 8–10 December; these days remain reserved."],
+    entry: ["Check entry and transit requirements", "Check passport validity, visas and any transit requirements with official sources for your nationality."],
+    health: ["Check travel health and insurance", "Arrange individual medical advice, necessary medication, overseas cover and emergency contacts in good time."],
+    park: ["Check optional nature activities", "Official providers, current access rules, age limits and safety; do not treat these as already booked."],
+    offline: ["Check offline use on every device", "Load the website over HTTPS, wait for “Ready offline”, import the private file separately and test in flight mode."]
+  },
+  packing: {
+    documents: ["Travel documents", "Passports, required visas, booking confirmations, proof of insurance; secure offline copies stored separately."],
+    medication: ["Personal medication kit", "Required medication with documentation and an individually appropriate travel health kit."],
+    sun: ["Sun and mosquito protection", "Sunscreen, hat, suitable insect repellent and light long clothing."],
+    clothes: ["Clothes for different places", "Light clothing for the coast, an extra layer for Munnar; suitable clothes for the wedding and religious sites."],
+    shoes: ["Comfortable shoes", "Secure footwear for walks, lighter footwear for accommodation and the beach."],
+    power: ["Devices and power", "Chargers, suitable travel adapter and a compliant power bank in cabin baggage; check airline rules."],
+    water: ["For outings", "Water bottle, small snacks, sunscreen and tissues; check drinking-water quality."],
+    nightflight: ["Overnight-flight cabin bag", "Keep documents, medication, a light jacket and a change of clothes handy."],
+    swim: ["Beach and boat", "Swimwear and sun protection. Confirm suitable life jackets with the operator; do not assume they are available."]
+  },
+  practical: [
+    ["Local times", "In December/January, India is 4 hours 30 minutes ahead of Germany. Kuwait is 2 hours ahead of Germany. Flight times are always shown in the time zone of the relevant airport."],
+    ["Water & food", "Use safe drinking water and avoid ice if its quality is unclear. Choose freshly cooked, thoroughly heated food; ask about ingredients and spice levels."],
+    ["Sea & backwaters", "Do not infer safe swimming from photos or maps. Follow local advice, flags, weather and currents. Actively supervise children near water and check suitable life jackets."],
+    ["Health & entry requirements", "Not individual medical or legal advice. Check travel health, vaccinations, visas and transit conditions with the relevant official authorities."],
+    ["Respectful travel", "Ask before photographing people, respect religious rules and do not feed wildlife. Do not assume elephant rides or animal contact are suitable family activities."],
+    ["Maps & connectivity", "Map links open an external search and generally need internet. Confirm hotel destinations and jetties with your driver or hosts. The website does not track your location."],
+    ["Emergency preparation", "Verify local emergency numbers, insurance and embassy contacts before departure and carry secure offline copies. This website is not an emergency service."]
+  ]
+};
