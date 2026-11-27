@@ -63,13 +63,13 @@ Erlaubte `journey`-Werte: `outbound`, `goa-blr`, `blr-cok`, `return`. Keine Doku
 - `i18n.js`: englische Oberflächentexte und Zusammenführung der Sprachdaten. Deutsche Texte sind die Schlüssel. Bei Änderungen an deutscher Bedienoberfläche auch die zugehörige Übersetzung anpassen; unveränderte Eigennamen benötigen keinen Eintrag.
 - `app.js`: Darstellung, Sprachwahl, lokale Checklisten und Privatdatenimport.
 - `styles.css`: responsive Gestaltung und ausschließlich öffentliche Druckansicht.
-- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v6`, beim nächsten Mal `india2026-v7`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
+- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v7`, beim nächsten Mal `india2026-v8`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
 
 Die Restauranttipps stehen in `data.js` unter `guides` → `kochi` als Einträge mit „Restauranttipp“. Jede Kartensuche enthält die konkrete Filiale. Betreiberseiten und ergänzende Restaurantverzeichnisse stehen unter `sources`; Öffnungszeiten, Preise und Tischverfügbarkeit werden nicht als bestätigt übernommen.
 
 Die Shoppingtipps stehen unter `guides` → `bengaluru`: Nuvrah (12, Kasturba Cross Road), Saundh (Shop No. 171, Commercial Street) und die vermutlich mit „Commercial Road“ gemeinte Commercial Street als Einkaufsgebiet. Adressen, Kartensuchen und Quellen sind hinterlegt; die Tipps bleiben optional und ändern keine Hochzeitstermine. Adressrecherche: 27.11.2026; Öffnung und Warenbestand vor Ort prüfen.
 
-Flugdaten enthalten den vollständigen Zeitpunkt einschließlich UTC-Offset und die jeweilige Flughafen-Zeitzone. **Keine Ortszeiten ohne Anpassung des Offsets ändern.** Bei AI 2028 ist `arrival` absichtlich `null`; zwei mögliche Ankunftszeiten stehen unter `arrivalCandidates`. Erst nach eindeutiger Klärung `arrival` setzen und Hinweise, Aufgaben sowie Tagesplan anpassen.
+Flugdaten enthalten den vollständigen Zeitpunkt einschließlich UTC-Offset und die jeweilige Flughafen-Zeitzone. **Keine Ortszeiten ohne Anpassung des Offsets ändern.** `scheduleSource` verweist bei den beiden Air-India-Segmenten auf den datumsspezifisch recherchierten öffentlichen Flugplan einschließlich Prüfdatum. Ohne dieses Feld gelten weiterhin die vorliegenden Buchungsunterlagen, nicht eine erneute Bestätigung. Neue Zeiten nur für das richtige Datum und die richtige Strecke übernehmen; anschließend Hinweise, Aufgaben, Umstiegszeiten und Tagesplan in beiden Sprachen anpassen. Öffentliche Flugpläne bestätigen keine individuelle Buchung.
 
 Die Website lädt keine fremden Bilder, Schriftarten, Karten oder Analysedienste. Externe Quellen und Kartensuchen öffnen sich ausschließlich nach Klick in einem neuen Tab ohne Referrer. Der Service Worker speichert nur eine feste Liste öffentlicher Dateien. Er gilt nur für dieses Website-Unterverzeichnis.
 
@@ -77,6 +77,19 @@ Die Website lädt keine fremden Bilder, Schriftarten, Karten oder Analysedienste
 
 Reise- und Buchungsdaten: Stand 18.10.2026. Quelle: lokal ausgewertete Excel und vier Flug-PDFs; Aufenthaltszeiträume und Buchungsstatus wurden von den Reisenden bestätigt. Alle Unterkünfte und Bodentransfers sind organisiert, deren Einzelheiten fehlen teils. Ergänzung vom 27.11.2026: empfohlene Restaurants in Kochi recherchiert und im Ortsguide ergänzt, einschließlich Fort Paragon, der drei Chef-Pillai-Restaurants, Paragon LuLu Mall, Salkara Athani, Arippa MG Road und Palaaram Kadavanthra. Andere Reisedaten wurden dabei nicht neu verifiziert.
 
-Offen: gültige Mumbai-Ankunft (09:15/09:40), internationale Freigepäckgrenzen, nicht genannte Terminals, Hotelbuchungsleistungen und Kontakte, Hausbootanbieter/Anleger sowie Abholzeiten. Guide-Vorschläge sind keine Buchungen und keine bestätigten Öffnungszeiten. Genaue Hoteladressen wurden nicht erfunden; Kartensuchen müssen mit den Gastgebern abgeglichen werden.
+### Flugplanrecherche vom 27.11.2026
+
+Im [offiziellen Air-India-Flugplan](https://www.airindia.com/in/en/book/flight-schedule.html) für die konkreten Reisedaten nachgeschlagen und in beiden Sprachen, Tagesplan, Aufgaben und Druckansicht übernommen:
+
+| Flug | Reisedatum | Aktueller öffentlicher Flugplan, Ortszeiten |
+|---|---|---|
+| AI 2028, FRA → BOM | 03.–04.12.2026 | 20:20 → 09:25 am Folgetag, Terminal 1 → 2; ersetzt die ungeklärten alten Ankunftsangaben |
+| AI 2841, BOM → GOI | 04.12.2026 | 11:30 → 12:40 statt 12:45, Abflug Terminal 2; Goa-Ankunftsterminal nicht angegeben |
+
+Mumbai: planmäßiger Aufenthalt 2 Std. 5 Min. in Terminal 2. Anschlussfreigabe, Einreise und Gepäckverfahren sowie die individuelle Buchung weiterhin mit Air India abgleichen; keine Aussage über garantierte Mindestumstiegszeit. Abholung in Goa auf den neuen Planstand abstimmen.
+
+Die übrigen fünf Segmente wurden recherchiert, aber **nicht erneut bestätigt**; ihre Buchungszeiten bleiben unverändert. Lufthansa zeigt den Status erst fünf Tage im Voraus, am Prüftag nur bis 02.12. IndiGo lieferte für GOI–BLR und BLR–COK keine verwertbaren Flugplanergebnisse (kein Streichungsnachweis). Kuwait Airways war wegen Zeitüberschreitungen nicht auswertbar. Drittanbieter widersprachen sich bzw. zeigten andere Tage; diese Zeiten wurden nicht übernommen. Die Grenzen der Recherche stehen auch bei den Quellen und einzelnen Flügen. Kein automatischer Abruf oder Live-Status.
+
+Offen: aktuelle individuelle Flugbuchungen, internationale Freigepäckgrenzen, nicht genannte Terminals, Hotelbuchungsleistungen und Kontakte, Hausbootanbieter/Anleger sowie Abholzeiten. Guide-Vorschläge sind keine Buchungen und keine bestätigten Öffnungszeiten. Genaue Hoteladressen wurden nicht erfunden; Kartensuchen müssen mit den Gastgebern abgeglichen werden.
 
 Die Rückreise endet flugseitig in **Frankfurt**, nicht Stuttgart. KU 358 startet am **01.01.2027 um 03:15 Uhr**; Flughafenfahrt und Hotelabreise sind bereits am **31.12.2026 abends** zu planen.

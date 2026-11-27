@@ -5,6 +5,10 @@ window.TRIP_EN = {
   sources: {
     excel: { title: "Itinerary spreadsheet", kind: "Reviewed locally", note: "Daily route and accommodation names. The original file is not published." },
     confirmation: { title: "Four flight confirmations", kind: "Reviewed locally", note: "Booking details from the supplied documents; not live flight information." },
+    "airindia-schedule": { title: "Air India · official flight schedule", note: "Date-specific searches: AI 2028 FRA–BOM on 3 December 2026, 20:20–09:25 on 4 December, Terminal 1 → 2; AI 2841 BOM–GOI on 4 December 2026, 11:30–12:40, departing Terminal 2. All times local. Public schedule, not confirmation of your individual booking or live flight status." },
+    "lufthansa-status": { title: "Lufthansa · timetable & flight status", note: "Flight status is available five days in advance; only through 2 December 2026 on the research date. LH 115 on 3 December has not been reconfirmed." },
+    "indigo-schedule": { title: "IndiGo · official flight schedule", note: "GOI–BLR and BLR–COK searches returned no usable schedule results. This is not evidence of cancellation. Conflicting third-party times have not been adopted; neither travel-date flight has been reconfirmed." },
+    "kuwait-schedule": { title: "Kuwait Airways · official flight schedule", kind: "Retrieval attempted 27 Nov 2026", note: "Official schedule/status pages could not be evaluated because of timeouts. Conflicting third-party data has not been adopted; KU 358 and KU 171 on 1 January 2027 have not been reconfirmed." },
     owner: { title: "Confirmed by the travellers", kind: "18 Oct 2026", note: "Stay dates confirmed; all accommodation, the boat night and ground transfers arranged. Some details remain outstanding." },
     kochi: { note: "Local information on history, sights and ferries." },
     munnar: { note: "Tea growing, the Tea Museum, Eravikulam and Mattupetty." },
@@ -46,19 +50,19 @@ window.TRIP_EN = {
     flora: { label: "Airport hotel" }
   },
   journeys: {
-    outbound: { title: "Outbound · Munich → Goa", note: "Stuttgart → Munich is arranged according to the travellers; pick-up time and transport type are missing. Frankfurt connection: 1 hr 20 min. Mumbai: 1 hr 50 min or 2 hr 15 min depending on the correct arrival time; confirm immigration, baggage and terminal changes with the airline." },
+    outbound: { title: "Outbound · Munich → Goa", note: "Stuttgart → Munich is arranged according to the travellers; pick-up time and transport type are missing. Frankfurt connection per documents: 1 hr 20 min. Mumbai per Air India's public schedule checked on 27 November: 2 hr 5 min, Terminal 2. Confirm immigration, baggage handling and connection acceptance with the airline; this is not a guaranteed connection buffer." },
     "goa-blr": { note: "Dabolim airport (GOI), not Mopa (GOX). Goa terminal not specified. Documented check-in deadline: 60 minutes before departure, at 18:15. This is not a recommended airport arrival time." },
     "blr-cok": { note: "Both airports are listed as Terminal 1 in the document. Documented check-in deadline: 11:40; arrive much earlier and agree a buffer with your driver." },
     return: { title: "Return · Kochi → Frankfurt", note: "Travel to the airport on the evening of 31 December. The confirmation recommends checking in at least 3 hours before departure: be at the airport by 00:15 on 1 January at the latest. Kuwait connection: 2 hr 25 min. Frankfurt → Stuttgart is arranged; details missing. The flight destination in the document is Frankfurt, not Stuttgart." }
   },
   flights: {
-    lh115: { fromName: "Munich", baggage: "Not specified in the supplied schedule-change document.", note: "Schedule change dated 5 October 2026; check terminal and baggage allowance with the airline." },
-    ai2028: { baggage: "Not specified in the supplied schedule-change document.", note: "Arrival the following day. The change document contains both 09:15 and 09:40; neither is assumed correct without verification." },
-    ai2841: { baggage: "Not specified in the supplied schedule-change document.", note: "Arrival in South Goa on 4 December. Hotel transfer to Agonda is arranged; details outstanding." },
-    "6e6163": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Seats and ordered meals are shown in the private section after importing private data." },
-    "6e703": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Seats not assigned in the document; check selection before departure." },
-    ku358: { toName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Document mentions breakfast / meal without individual choices. Plan the airport transfer for 31 December." },
-    ku171: { fromName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Frankfurt Terminal 3 according to the booking document; check the current terminal before travelling." }
+    lh115: { fromName: "Munich", baggage: "Not specified in the supplied schedule-change document.", note: "Schedule change dated 5 October 2026. Checked 27 November: travel date still outside Lufthansa's status window; times not reconfirmed. Check terminal and baggage allowance with the airline." },
+    ai2028: { baggage: "Not specified in the supplied schedule-change document.", note: "Arrival the next day at 09:25 according to Air India's date-specific schedule, checked on 27 November 2026. The conflicting arrivals in the old change document are no longer used as planned times. Still reconcile your individual booking with Air India." },
+    ai2841: { baggage: "Not specified in the supplied schedule-change document.", note: "Air India's date-specific schedule checked on 27 November 2026 shows arrival at 12:40 instead of 12:45. Reconcile your individual booking and coordinate the arranged Dabolim pick-up accordingly; transfer details outstanding." },
+    "6e6163": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Checked 27 November: no reliable confirmation for 7 December; conflicting third-party data has not been adopted. Ticket times retained; check your current booking and check-in deadline with IndiGo. Seats and meals visible after private data import." },
+    "6e703": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Checked 27 November: no reliable confirmation for 11 December; conflicting third-party data has not been adopted. Ticket times retained; check your current booking and check-in deadline with IndiGo. Seats not assigned in the document." },
+    ku358: { toName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Document mentions breakfast / meal without individual choices. Checked 27 November: times for 1 January not reconfirmed; official search unavailable and third-party data conflicting. Booking times retained. Plan the airport transfer for 31 December and check your current booking beforehand." },
+    ku171: { fromName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Checked 27 November: times for 1 January not reconfirmed; official search unavailable and third-party data conflicting. Booking times retained. Frankfurt Terminal 3 per booking document; check terminal and current booking before travelling." }
   },
   transfers: {
     "2026-12-03": { title: "Stuttgart → Munich Airport", note: "Arranged; transport type, departure and meeting point not documented." },
@@ -75,7 +79,7 @@ window.TRIP_EN = {
   },
   days: {
     "2026-12-03": ["Setting off for India", "Flight day", "The journey starts in Munich. Fly via Frankfurt and Mumbai to Goa; arrival in India is tomorrow.", "No extra appointments. Keep documents and overnight-flight essentials handy.", "Confirm Stuttgart–Munich transport and sufficient airport buffer."],
-    "2026-12-04": ["Arriving in Agonda", "Arrival", "Mumbai–Dabolim flight 11:30–12:45, then the arranged transfer to your accommodation.", "After check-in and a rest, take a short beach walk if you have the energy.", "Confirm immigration, the connection and baggage handling in Mumbai with the airline."],
+    "2026-12-04": ["Arriving in Agonda", "Arrival", "Per Air India's schedule checked on 27 November: arrival in Mumbai 09:25, Mumbai–Dabolim flight 11:30–12:40. Then the arranged transfer to your accommodation.", "After check-in and a rest, take a short beach walk if you have the energy.", "Mumbai: scheduled connection time 2 hr 5 min. Confirm your individual booking, immigration, connection and baggage handling with the airline; coordinate Goa pick-up."],
     "2026-12-05": ["A day by the sea", "Relaxation", "Get to know Agonda at an easy pace without long journeys.", "Beach in the morning, shade and a rest at midday, an early dinner.", "Check swimming conditions locally; stay on shore if currents are unclear."],
     "2026-12-06": ["Exploring South Goa", "Free day", "Time for a small excursion or another beach day.", "Optionally visit Palolem; arrange the journey and return with your driver.", "Pack for tomorrow's flight and confirm pick-up for Dabolim."],
     "2026-12-07": ["From Goa to Bengaluru", "Flight day", "IndiGo 6E 6163: Dabolim 19:15 → Bengaluru 20:25. Then continue to Clarks Inn.", "Keep the morning relaxed. Arrange check-out and luggage storage with the hotel.", "GOI is Dabolim, not Mopa. Ticketed check-in deadline 18:15; arrive earlier."],
@@ -192,7 +196,7 @@ window.TRIP_EN = {
     }
   },
   tasks: {
-    mumbai: ["Confirm the correct Mumbai arrival", "AI 2028: 09:15 or 09:40 on 4 December; also clarify the connection procedure, immigration and baggage."],
+    mumbai: ["Confirm the Mumbai connection with the airline", "Public schedule checked on 27 November: arrival 09:25, onward flight 11:30 on 4 December, scheduled connection 2 hr 5 min in Terminal 2. Clarify your individual booking, connection acceptance, immigration and baggage."],
     airline: ["Recheck flight times and terminals", "Check with the airlines before departure; this website has no live flight status."],
     baggage: ["Confirm international baggage allowances", "Specific allowances for the outbound flights and Kuwait Airways are missing. IndiGo ticket: 7 kg cabin and 20 kg checked baggage per person."],
     "hotel-details": ["Add hotel booking details", "Rooms, meals, addresses, contacts, check-in/check-out and cancellation terms are missing from the supplied sources."],
