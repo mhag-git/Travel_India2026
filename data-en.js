@@ -31,7 +31,18 @@ window.TRIP_EN = {
     palaaram: { title: "Palaaram · food & branches", note: "Official website: Malabar cuisine, traditional snacks and sweets; branches in Kadavanthra (Jawahar Nagar), Kakkanad and North Paravur." },
     nuvrah: { title: "Nuvrah · official store", note: "Operator website lists 12, Kasturba Cross Road, Shanthala Nagar, Ashok Nagar, Bengaluru 560001. Multi-designer fashion, occasion wear, jewellery and accessories; ask about stock and consultations before visiting." },
     saundh: { note: "Official branch page confirms Shop No. 171, Commercial Street, Bengaluru, Karnataka 560001. Do not confuse it with the other Bengaluru branches." },
-    "commercial-street": { title: "Commercial Street · shopping area", note: "Private shopping directory, not a tourism authority: Commercial Street, Tasker Town, Shivajinagar, Bengaluru 560001. “Commercial Road” is interpreted here as probably meaning Commercial Street. Travel times, prices and opening hours from this directory are not used." }
+    "commercial-street": { title: "Commercial Street · shopping area", note: "Private shopping directory, not a tourism authority: Commercial Street, Tasker Town, Shivajinagar, Bengaluru 560001. “Commercial Road” is interpreted here as probably meaning Commercial Street. Travel times, prices and opening hours from this directory are not used." },
+    "fitness-dna": { title: "DNA Health & Fitness · HYROX", note: "In a post dated 30 April 2025, the gym calls itself an official HYROX training club. Confirm its current affiliation, classes and guest access beforehand." },
+    "fitness-dna-map": { title: "DNA Health & Fitness · map search", note: "Google Maps lists DNA Building, Rawanfond Circle, Margao, and +91 79729 16974. Check opening hours and contact details before visiting." },
+    "fitness-dragon": { title: "Dragon Fitness · Canacona", note: "The operator lists weights, cardio and day/week passes. Round-the-clock access is for members; CrossFit or HYROX is not confirmed." },
+    "fitness-ojasvin": { title: "CrossFit · Ojasvin CrossFit", note: "Listed in the official CrossFit directory with an address in Judicial Layout, Yelahanka, and contact details. Ask the gym about class times and guest access." },
+    "fitness-boxinn": { title: "BOX INN · training", note: "The operator advertises CrossFit and HYROX training plus open gym. Official affiliation has not been confirmed; ask about guest prices and conditions." },
+    "fitness-boxinn-map": { title: "BOX INN · map search", note: "Map listing: Royalmart Building, Susheelamma Layout, Puttenahalli, Yelahanka. Confirm the location with the gym before travelling." },
+    "fitness-cfc": { title: "Combat Fitness Cult · HYROX", note: "In a post dated 8 July 2025, the gym advertises HYROX at Padivattom and Kadavanthra. Confirm current classes and guest access at the chosen branch." },
+    "fitness-cfc-contact": { title: "Combat Fitness Cult · locations", note: "The official contact page lists the Kadavanthra and Padivattom addresses and +91 94001 99350. Confirm opening and the specific HYROX offer beforehand." },
+    "fitness-munnar": { title: "Muscle Factory · map search", note: "Map listing for a gym on Munnar Colony Road, Silent Valley; CrossFit or HYROX is not confirmed." },
+    "fitness-fitfam": { title: "FITFAM · Kumily", note: "The gym's profile lists YMCA Hall, first floor, near Gramapanchayat, Kumily, and +91 73567 04029. CrossFit or HYROX is not confirmed." },
+    "fitness-r1": { title: "R1 Fitness Co · Mararikulam", note: "The gym's profile lists its location above Bank of Baroda in Mararikulam and +91 95266 74861. CrossFit or HYROX is not confirmed." }
   },
   stays: {
     goa: { area: "Agonda, South Goa", note: "Take time to settle in after the long journey. For the next flight, go to Dabolim (GOI), not Mopa (GOX)." },
@@ -115,6 +126,8 @@ window.TRIP_EN = {
       items: [
         ["Early morning in Agonda", "Beach · flexible", "A walk along the beach, then breakfast and a rest. Enter the water only in safe conditions."],
         ["A visit to Palolem", "Optional · arrange transport", "Discover another bay and have lunch there. Arrange the return in good time; do not assume a fixed journey time."],
+        ["DNA Health & Fitness · Margao", "HYROX · outing from Agonda", "DNA Building, Rawanfond Circle, Margao. In April 2025 the gym described itself as an official HYROX training club; ask about its current affiliation, class times and guest access before travelling. Phone: +91 79729 16974. Plan the outward and return journey from Agonda."],
+        ["Dragon Fitness · Canacona", "Gym alternative · CrossFit/HYROX not confirmed", "Weights and cardio in Canacona near Chaudi; the operator lists day and week passes. WhatsApp: +91 70389 46963. Reception for passes: Mon–Sat 09:00–13:00 and 15:00–20:00, Sun 09:00–19:00; 24-hour access is for members. Confirm before visiting."],
         ["Dinner in Agonda", "Food · no fixed time", "Try Goan fish curry or a vegetarian version; ask for mild spice and check for fish bones."]
       ],
       food: "Goan rice and curry, freshly cooked fish or vegetables. Say “less spicy” before ordering; when unsure, choose freshly cooked food that is thoroughly heated.", practical: "The flight to Bengaluru leaves from GOI/Dabolim. GOX/Mopa is a different airport. Check tours and opening hours locally."
@@ -125,6 +138,8 @@ window.TRIP_EN = {
         ["A break near the accommodation", "First choice · close by", "Ask about a nearby café or suitable walking route. Save your energy for the wedding."],
         ["Lalbagh Botanical Garden", "Optional · allow plenty of time", "A city destination for a sufficiently large free window. Check transport, current opening and a suitable walking distance first."],
         ["Cubbon Park", "Optional · not in addition to Lalbagh", "Consider a green stop during an already-planned city visit. Do not squeeze both parks into a busy wedding day."],
+        ["Ojasvin CrossFit · Yelahanka", "CrossFit · in the official directory", "1996/1997, first floor, 7th Cross, 1st A Main, Judicial Layout, near GKVK, Yelahanka. Listed in the official CrossFit directory. Phone: +91 91081 24187. Ask about guest access and class times; plan both journeys from the airport hotel with a traffic buffer."],
+        ["BOX INN · Yelahanka", "CrossFit & HYROX · according to the gym", "Royalmart Building, Susheelamma Layout, Puttenahalli, Yelahanka. The operator advertises CrossFit and HYROX training; official affiliation has not been confirmed. Ask about class times, guest access, prices and the location beforehand; the wedding takes priority."],
         ["Nuvrah · Kasturba Cross Road", "Shopping tip · designer & occasion wear", "Operator's address: 12, Kasturba Cross Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560001, India. Multi-designer store with festive and contemporary fashion, jewellery and accessories. For wedding clothing, ask about sizes, ready-to-buy pieces and alterations beforehand; do not assume quick completion."],
         ["Saundh · Commercial Street", "Shopping tip · Indian everyday & occasion wear", "Address on the official branch page: Shop No. 171, Commercial Street, Bengaluru, Karnataka 560001, India. Contemporary Indian clothing such as kurta sets, sarees and co-ords. Ask the branch about its women's or men's selection; website listings do not guarantee stock."],
         ["Commercial Street · shopping stroll", "Shopping tip · Tasker Town / Shivajinagar", "“Commercial Road” probably means the shopping street Commercial Street: Commercial Street, Tasker Town, Shivajinagar, Bengaluru, Karnataka 560001, India. A street with many shops, not one store address; Saundh is already here. Browse clothing, fabrics, shoes and jewellery as you wish. Agree a return pick-up point and leave enough time before the wedding."]
@@ -138,6 +153,7 @@ window.TRIP_EN = {
         ["Mattancherry", "Culture · a separate half-day", "Explore the palace and synagogue quarter subject to opening. Respect religious rules and photography restrictions."],
         ["Discovering Kathakali", "Optional · check reservations", "Arrange a performance through a reputable provider. Ask about duration and any make-up demonstration beforehand."],
         ["A ferry for a different perspective", "Optional · timetable unconfirmed", "Only with a suitable service, weather and manageable crowds. No specific route or departure is planned."],
+        ["Combat Fitness Cult · Kadavanthra", "HYROX · according to the gym", "Third floor, Al-Hissan, Kaloor–Kadavanthara Road, opposite Skyline Topaz Road, Gandhi Nagar, Elamkulam, Kochi. In 2025 the gym advertised HYROX at Kadavanthra and Padivattom; ask about current classes and guest access at the branch on +91 94001 99350. Allow travel both ways from Fort Kochi."],
         ["Fort Paragon · Cochin Club", "Restaurant tip · in Fort Kochi itself", "St. Francis Church Road, inside the Cochin Club. Paragon's official contact page lists this branch in the historic district. An option for a Fort Kochi day; ask about Malabar dishes, biriyani or fish. Confirm access for non-members and a table beforehand."],
         ["Restaurant Chef Pillai · Le Méridien", "Restaurant tip · Maradu, mainland", "South Indian cuisine at Le Méridien Kochi in Maradu, confirmed by Marriott. Suits a deliberately planned lunch or dinner with its own transport, not a short walk from Dutch Bungalow. Ask the restaurant about a table and current menu."],
         ["Meen by Chef Pillai · Forum Mall", "Restaurant tip · Nettoor / Maradu, mainland", "Third floor of Forum Mall in Nettoor / Marad according to the restaurant directory. Focus on Kerala cuisine and seafood. A separate restaurant, not Chef Pillai at Le Méridien. Check the specific branch and fish selection before visiting."],
@@ -154,7 +170,8 @@ window.TRIP_EN = {
       items: [
         ["Tea Museum", "Culture · check opening", "An introduction to tea-growing history. Ask about tours and duration beforehand; the visit is not booked."],
         ["Eravikulam National Park", "Nature · check access and tickets", "An option for a nature day. Check opening, walking distances and current rules with official sources; wildlife sightings are not guaranteed."],
-        ["Mattupetty", "Alternative to Eravikulam", "An outing to the reservoir with a few safe stops. A boat trip is neither necessary nor booked."]
+        ["Mattupetty", "Alternative to Eravikulam", "An outing to the reservoir with a few safe stops. A boat trip is neither necessary nor booked."],
+        ["Muscle Factory · Munnar", "Gym alternative · CrossFit/HYROX not confirmed", "Gym on Munnar Colony Road, Silent Valley; phone according to the map listing: +91 94964 61212. Confirm your accommodation's location, transport, equipment and guest access beforehand."]
       ],
       food: "Warm tea, freshly cooked South Indian food and light snacks for the drive. Remember water and short breaks on longer journeys.", practical: "Pack a light jacket and rain protection. Plantations are workplaces, not freely accessible parks. Avoid risky roadside photo stops."
     },
@@ -163,7 +180,8 @@ window.TRIP_EN = {
       items: [
         ["Official boat trip", "Nature · book separately", "Check availability and conditions on the official park portal. A peaceful trip can be worthwhile without a major wildlife sighting."],
         ["Spice tour", "Optional · choose a short visit", "Learn about cardamom, pepper and other crops with a reputable guide. Do not assume health claims are valid or that purchases are required."],
-        ["Time at Reen Resort", "Relaxation · no extra programme", "A break in green surroundings instead of another drive. Ask your hosts for suitable, permitted walking routes."]
+        ["Time at Reen Resort", "Relaxation · no extra programme", "A break in green surroundings instead of another drive. Ask your hosts for suitable, permitted walking routes."],
+        ["FITFAM · Kumily", "Gym alternative · CrossFit/HYROX not confirmed", "YMCA Hall, first floor, near Gramapanchayat, Kumily; phone: +91 73567 04029. Ask the gym about opening, equipment and guest access; check the journey from Reen Resorts beforehand."]
       ],
       food: "Discover Kerala dishes with cardamom, pepper and coconut. Ask about spice levels and ingredients beforehand; spice sales are not medical advice.", practical: "Bamboo rafting and longer treks may have age and fitness requirements. Do not book them as family activities without checking; respect park rules and wildlife."
     },
@@ -175,14 +193,15 @@ window.TRIP_EN = {
         ["Houseboat night on 25 December", "Booked · details missing", "The cruise itself is the programme. Operator, jetty, route, meals, air conditioning and emergency contact still need to be added."],
         ["Alappuzha Beach", "Optional · a separate outing", "A coastal visit for a change from the canals. Arrange the drive from Kainakary with your driver; do not assume swimming is possible."]
       ],
-      food: "Kerala meals, appam and freshly cooked vegetable or fish dishes. Agree Christmas meals and food on board in advance; nothing is documented as included.", practical: "Actively supervise children near water. Check suitable life jackets, railings and the overnight mooring on the houseboat. Never replace an unknown jetty with an arbitrary map result."
+      food: "Kerala meals, appam and freshly cooked vegetable or fish dishes. Agree Christmas meals and food on board in advance; nothing is documented as included.", practical: "Actively supervise children near water. Check suitable life jackets, railings and the overnight mooring on the houseboat. Never replace an unknown jetty with an arbitrary map result. No CrossFit or HYROX offer was reliably confirmed for Kainakary or the boat night."
     },
     marari: {
       subtitle: "Plan less at the end.", intro: "Five nights for the beach, good food and free time. Excursions are deliberately optional so the last holiday days do not turn into another tour.", tip: "Go out in the morning and late afternoon, with shade in between. Leave enough packing time on 30 December.",
       items: [
         ["Beach walks", "Relaxation · flexible", "Short walks rather than a full-day programme. Weather, surf and local advice determine whether swimming is suitable."],
         ["Getting to know Kerala food", "Optional · ask your hosts", "Ask about a cooking class or shared meal. No class booking or fixed time is confirmed."],
-        ["Alappuzha once more", "Optional · only if you feel like it", "A short city or coastal visit if you want a change. Another quiet beach day is equally worthwhile."]
+        ["Alappuzha once more", "Optional · only if you feel like it", "A short city or coastal visit if you want a change. Another quiet beach day is equally worthwhile."],
+        ["R1 Fitness Co · Mararikulam", "Gym alternative · CrossFit/HYROX not confirmed", "According to the gym's profile, above Bank of Baroda in Mararikulam; phone: +91 95266 74861. Ask about opening, equipment and guest access beforehand; check the journey from Marari Dreamz."]
       ],
       food: "Repeat favourite dishes from the trip or try a mild vegetable dish with rice. Check availability and suitable ingredients for cooking classes and restaurant recommendations locally.", practical: "These beach recommendations are our own planning suggestions, not verified operator offers. On 31 December, take the arranged transfer to the airport hotel, then continue to the overnight flight that same evening."
     },

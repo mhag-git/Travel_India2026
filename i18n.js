@@ -54,7 +54,7 @@
     "Alle sieben Flugsegmente · Zeiten jeweils am genannten Ort.": "All seven flight segments · times local to the stated location.",
     "Recherche 27.11.2026: Die beiden Air-India-Segmente sind anhand des offiziellen Flugplans für eure Reisedaten aktualisiert. Die übrigen fünf Segmente bleiben auf Buchungsstand und sind nicht erneut bestätigt. Kein Live-Flugstatus; individuelle Buchung, Terminals und Gepäck vor Abflug bei der Airline prüfen.": "Researched 27 November 2026: both Air India segments have been updated from the official schedule for your travel dates. The other five segments retain the documented booking times and have not been reconfirmed. Not live flight status; check your individual booking, terminals and baggage with the airline before departure.",
     "Mehr vom Ort mitnehmen.": "Get more out of each place.",
-    "Kultur, Natur, gutes Essen. Ein Vorschlag ist noch kein Termin.": "Culture, nature, good food. A suggestion is not a fixed appointment.",
+    "Kultur, Natur, Essen und Fitness. Ein Vorschlag ist noch kein Termin.": "Culture, nature, food and fitness. A suggestion is not a fixed appointment.",
     "Ort auswählen": "Choose a place",
     "Praktisch unterwegs: Zeit, Sicherheit & Gesundheit": "Practical travel: time, safety & health",
     "Der Kopf bleibt frei.": "Keep your mind free.",
