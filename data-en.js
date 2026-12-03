@@ -4,11 +4,11 @@
 window.TRIP_EN = {
   sources: {
     excel: { title: "Itinerary spreadsheet", kind: "Reviewed locally", note: "Daily route and accommodation names. The original file is not published." },
-    confirmation: { title: "Four flight confirmations", kind: "Reviewed locally", note: "Booking details from the supplied documents; not live flight information." },
+    confirmation: { title: "Flight confirmations", kind: "Reviewed locally", note: "Booking details from the supplied documents; not live flight information." },
+    "return-confirmation": { title: "Replacement Kochi–Frankfurt itinerary", kind: "Reviewed locally on 3 Dec 2026", note: "The new Air India booking via New Delhi replaces the cancelled return via Kuwait. The original, containing personal data, is not published." },
     "airindia-schedule": { title: "Air India · official flight schedule", note: "Date-specific searches: AI 2028 FRA–BOM on 3 December 2026, 20:20–09:25 on 4 December, Terminal 1 → 2; AI 2841 BOM–GOI on 4 December 2026, 11:30–12:40, departing Terminal 2. All times local. Public schedule, not confirmation of your individual booking or live flight status." },
     "lufthansa-status": { title: "Lufthansa · timetable & flight status", note: "Flight status is available five days in advance; only through 2 December 2026 on the research date. LH 115 on 3 December has not been reconfirmed." },
     "indigo-schedule": { title: "IndiGo · official flight schedule", note: "GOI–BLR and BLR–COK searches returned no usable schedule results. This is not evidence of cancellation. Conflicting third-party times have not been adopted; neither travel-date flight has been reconfirmed." },
-    "kuwait-schedule": { title: "Kuwait Airways · official flight schedule", kind: "Retrieval attempted 27 Nov 2026", note: "Official schedule/status pages could not be evaluated because of timeouts. Conflicting third-party data has not been adopted; KU 358 and KU 171 on 1 January 2027 have not been reconfirmed." },
     owner: { title: "Confirmed by the travellers", kind: "18 Oct 2026", note: "Stay dates confirmed; all accommodation, the boat night and ground transfers arranged. Some details remain outstanding." },
     kochi: { note: "Local information on history, sights and ferries." },
     munnar: { note: "Tea growing, the Tea Museum, Eravikulam and Mattupetty." },
@@ -53,7 +53,7 @@ window.TRIP_EN = {
     kyna: { address: "East Kainakary P.O., Alappuzha, Kerala 688501, India", note: "Address from the spreadsheet; the accommodation website supports the Kainakary location on Vembanad Lake. Confirm the arrival route and any boat access." },
     boat: { name: "Overnight boat stay", area: "Backwaters near Alappuzha; jetty to be confirmed", note: "Booked according to the travellers. Operator, boat name, jetty, boarding time, route, meals and safety equipment are not documented." },
     marari: { note: "Hotel name confirmed. The different Booking search link is not used as evidence of the booked accommodation." },
-    flora: { area: "Opposite Cochin International Airport, Kochi", note: "Short hotel stay before the overnight flight. Explicitly confirm the transfer to COK Terminal 3, late-night check-out and wake-up call. Do not infer your transfer entitlement from the website alone." }
+    flora: { area: "Opposite Cochin International Airport, Kochi", note: "Hotel stay before the early return flight. Explicitly confirm the transfer to COK Terminal 1, early check-out and wake-up call. Do not infer your transfer entitlement from the website alone." }
   },
   atlas: {
     munnar: { open: "Exact homestay location not confirmed; the marker shows the Munnar region." },
@@ -64,7 +64,7 @@ window.TRIP_EN = {
     outbound: { title: "Outbound · Munich → Goa", note: "Stuttgart → Munich is arranged according to the travellers; pick-up time and transport type are missing. Frankfurt connection per documents: 1 hr 20 min. Mumbai per Air India's public schedule checked on 27 November: 2 hr 5 min, Terminal 2. Confirm immigration, baggage handling and connection acceptance with the airline; this is not a guaranteed connection buffer." },
     "goa-blr": { note: "Dabolim airport (GOI), not Mopa (GOX). Goa terminal not specified. Documented check-in deadline: 60 minutes before departure, at 18:15. This is not a recommended airport arrival time." },
     "blr-cok": { note: "Both airports are listed as Terminal 1 in the document. Documented check-in deadline: 11:40; arrive much earlier and agree a buffer with your driver." },
-    return: { title: "Return · Kochi → Frankfurt", note: "Travel to the airport on the evening of 31 December. The confirmation recommends checking in at least 3 hours before departure: be at the airport by 00:15 on 1 January at the latest. Kuwait connection: 2 hr 25 min. Frankfurt → Stuttgart is arranged; details missing. The flight destination in the document is Frankfurt, not Stuttgart." }
+    return: { title: "Return · Kochi → Frankfurt", note: "New booking via New Delhi instead of Kuwait. The itinerary recommends arriving at Kochi airport at least 3 hours before departure: by 03:05 on 1 January at the latest, Terminal 1. New Delhi connection: 3 hr 45 min in Terminal 3; baggage checked through according to the itinerary. Frankfurt → Stuttgart is arranged; reconfirm timing and details for the new 18:45 arrival." }
   },
   flights: {
     lh115: { fromName: "Munich", baggage: "Not specified in the supplied schedule-change document.", note: "Schedule change dated 5 October 2026. Checked 27 November: travel date still outside Lufthansa's status window; times not reconfirmed. Check terminal and baggage allowance with the airline." },
@@ -72,8 +72,8 @@ window.TRIP_EN = {
     ai2841: { baggage: "Not specified in the supplied schedule-change document.", note: "Air India's date-specific schedule checked on 27 November 2026 shows arrival at 12:40 instead of 12:45. Reconcile your individual booking and coordinate the arranged Dabolim pick-up accordingly; transfer details outstanding." },
     "6e6163": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Checked 27 November: no reliable confirmation for 7 December; conflicting third-party data has not been adopted. Ticket times retained; check your current booking and check-in deadline with IndiGo. Seats and meals visible after private data import." },
     "6e703": { baggage: "Per person: 1 cabin bag up to 7 kg and 1 checked bag up to 20 kg according to the ticket.", note: "IndiGo Upfront, Economy. Checked 27 November: no reliable confirmation for 11 December; conflicting third-party data has not been adopted. Ticket times retained; check your current booking and check-in deadline with IndiGo. Seats not assigned in the document." },
-    ku358: { toName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Document mentions breakfast / meal without individual choices. Checked 27 November: times for 1 January not reconfirmed; official search unavailable and third-party data conflicting. Booking times retained. Plan the airport transfer for 31 December and check your current booking beforehand." },
-    ku171: { fromName: "Kuwait City", baggage: "Baggage allowance not specified in the document; confirm with Kuwait Airways beforehand.", note: "Economy (H). Checked 27 November: times for 1 January not reconfirmed; official search unavailable and third-party data conflicting. Booking times retained. Frankfurt Terminal 3 per booking document; check terminal and current booking before travelling." }
+    ai2638: { toName: "New Delhi", baggage: "Per person according to the itinerary: 1 personal item up to 3 kg (40 × 30 × 20 cm), 1 cabin bag up to 7 kg (55 × 40 × 20 cm) and 1 checked bag up to 23 kg (total dimensions up to 158 cm).", note: "Economy. New itinerary; baggage is checked through to Frankfurt according to the document. Arrive in Kochi at least 3 hours before departure, by 03:05 at the latest. Check booking, baggage and terminals with Air India before departure." },
+    ai2029: { fromName: "New Delhi", baggage: "Per person according to the itinerary: 1 personal item up to 3 kg (40 × 30 × 20 cm), 1 cabin bag up to 7 kg (55 × 40 × 20 cm) and 1 checked bag up to 23 kg (total dimensions up to 158 cm).", note: "Economy. New itinerary via New Delhi; scheduled connection 3 hr 45 min in Terminal 3, baggage checked through according to the document. Reconfirm onward travel to Stuttgart for the new Frankfurt arrival." }
   },
   transfers: {
     "2026-12-03": { title: "Stuttgart → Munich Airport", note: "Arranged; transport type, departure and meeting point not documented." },
@@ -85,8 +85,8 @@ window.TRIP_EN = {
     "2026-12-21": { note: "Arranged. The spreadsheet entry “4 h” is on 20 December without a clear assignment and is not treated as a confirmed journey time." },
     "2026-12-25": { title: "Kyna → houseboat jetty", duration: "About 30 minutes according to the itinerary", note: "Planning estimate can only be checked once the jetty is known. Operator and boarding time missing." },
     "2026-12-26": { title: "Houseboat jetty → Marari", note: "Arranged; disembarkation point and pick-up time missing." },
-    "2026-12-31": { duration: "Marari → airport area about 2.5 hours according to the itinerary", note: "Unverified planning estimate without traffic buffer. Confirm the separate late-night hotel-to-airport transfer and arrival for check-in by 00:15 on 1 January at the latest." },
-    "2027-01-01": { note: "Arranged; transport type and onward journey time missing." }
+    "2026-12-31": { title: "Marari → Flora Airport Hotel → COK Terminal 1", duration: "Marari → airport area about 2.5 hours according to the itinerary", note: "Unverified planning estimate without traffic buffer. Confirm the separate hotel-to-airport transfer for early 1 January: arrive at the airport by 03:05 at the latest, according to the itinerary." },
+    "2027-01-01": { note: "Arranged; transport type and onward journey time missing. Reconfirm for the new 18:45 arrival." }
   },
   days: {
     "2026-12-03": ["Setting off for India", "Flight day", "The journey starts in Munich. Fly via Frankfurt and Mumbai to Goa; arrival in India is tomorrow.", "No extra appointments. Keep documents and overnight-flight essentials handy.", "Confirm Stuttgart–Munich transport and sufficient airport buffer."],
@@ -117,8 +117,8 @@ window.TRIP_EN = {
     "2026-12-28": ["Coast & Kerala food", "Food & relaxation", "A relaxed day without a long drive.", "Optionally arrange a cooking class or shared meal through your hosts.", "Agree availability and food beforehand; no activity is booked."],
     "2026-12-29": ["One more discovery", "Free day", "Room for a small excursion or simply the sea.", "A short visit to Alappuzha if you feel like it; otherwise enjoy the beach and accommodation.", "Check journey time with your driver and leave enough breaks."],
     "2026-12-30": ["Letting the holiday wind down", "Relaxation", "Last full day in Marari.", "Swim only in safe conditions, enjoy a favourite meal and leave time to pack.", "Check return-flight status, baggage and all transfers for tomorrow."],
-    "2026-12-31": ["An easy lead-in to the night flight", "Transfer & departure", "Arranged drive to Flora Airport Hotel; estimated 2.5 hours from Marari. Continue to COK Terminal 3 later.", "Use the hotel for a rest, shower and early packing. Do not plan a late New Year's Eve event.", "Be at the airport by 00:15 on 1 January at the latest; schedule the transfer for the evening of 31 December."],
-    "2027-01-01": ["Home via Kuwait", "Return flight", "KU 358: Kochi 03:15 → Kuwait 06:20. KU 171: Kuwait 08:45 → Frankfurt 12:45. All times local.", "After arrival, take the arranged onward journey to Stuttgart.", "The flight ends in Frankfurt; ground-transfer details are not documented."]
+    "2026-12-31": ["Preparing for the early return flight", "Transfer & departure", "Arranged drive to Flora Airport Hotel; planning estimate from Marari about 2.5 hours. The flight leaves from COK Terminal 1 the next morning.", "Use the hotel to rest and pack; arrange an early check-out and wake-up call.", "Plan the hotel transfer for 1 January to arrive at the airport by 03:05 at the latest."],
+    "2027-01-01": ["Home via New Delhi", "Return flight", "AI 2638: Kochi 06:05 → New Delhi 09:10. AI 2029: New Delhi 12:55 → Frankfurt 18:45. All times local.", "After arrival, take the arranged onward journey to Stuttgart.", "Per the itinerary, arrive at Kochi Terminal 1 by 03:05 at the latest. New Delhi connection: 3 hr 45 min in Terminal 3; reconfirm onward travel from Frankfurt."]
   },
   guides: {
     goa: {
@@ -203,25 +203,26 @@ window.TRIP_EN = {
         ["Alappuzha once more", "Optional · only if you feel like it", "A short city or coastal visit if you want a change. Another quiet beach day is equally worthwhile."],
         ["R1 Fitness Co · Mararikulam", "Gym alternative · CrossFit/HYROX not confirmed", "According to the gym's profile, above Bank of Baroda in Mararikulam; phone: +91 95266 74861. Ask about opening, equipment and guest access beforehand; check the journey from Marari Dreamz."]
       ],
-      food: "Repeat favourite dishes from the trip or try a mild vegetable dish with rice. Check availability and suitable ingredients for cooking classes and restaurant recommendations locally.", practical: "These beach recommendations are our own planning suggestions, not verified operator offers. On 31 December, take the arranged transfer to the airport hotel, then continue to the overnight flight that same evening."
+      food: "Repeat favourite dishes from the trip or try a mild vegetable dish with rice. Check availability and suitable ingredients for cooking classes and restaurant recommendations locally.", practical: "These beach recommendations are our own planning suggestions, not verified operator offers. On 31 December, take the arranged transfer to the airport hotel; confirm the airport transfer for early 1 January."
     },
     airport: {
-      title: "Kochi before the return flight", subtitle: "New Year is a travel day.", intro: "Flora Airport Hotel is a stop to rest, not a base for more sightseeing. Your flight leaves at 03:15 on 1 January.", tip: "By midnight you should already be in the airport phase. Schedule the transfer for the evening of 31 December.",
+      title: "Kochi before the return flight", subtitle: "New Year is a travel day.", intro: "Flora Airport Hotel is a stop to rest, not a base for more sightseeing. Your flight leaves at 06:05 on 1 January.", tip: "Arrange a wake-up call and hotel transfer for early 1 January; arrive at the airport by 03:05 at the latest.",
       items: [
-        ["Rest at the airport hotel", "Arranged · confirm the details", "Eat early, organise luggage, shower and rest. Agree a wake-up call and late-night check-out with reception."],
-        ["COK Terminal 3", "Overnight flight · very important", "The confirmation says to be at the airport at least three hours before departure, by 00:15 on 1 January at the latest. Agree an extra safety buffer with your driver."]
+        ["Rest at the airport hotel", "Arranged · confirm the details", "Organise luggage and rest. Agree a wake-up call and early check-out with reception."],
+        ["COK Terminal 1", "Early return flight · very important", "The itinerary recommends arriving at the airport at least three hours before departure, by 03:05 on 1 January at the latest. Agree an extra safety buffer with your driver."]
       ],
-      food: "Eat early and keep it light. Do not assume food and drinks will be available at night.", practical: "Airport transfers advertised on the hotel website do not confirm your individual booking entitlement. Firmly agree the terminal, transfer time and baggage beforehand."
+      food: "Do not assume food and drinks will be available early in the morning.", practical: "Airport transfers advertised on the hotel website do not confirm your individual booking entitlement. Firmly agree the terminal, transfer time and baggage beforehand."
     }
   },
   tasks: {
     mumbai: ["Confirm the Mumbai connection with the airline", "Public schedule checked on 27 November: arrival 09:25, onward flight 11:30 on 4 December, scheduled connection 2 hr 5 min in Terminal 2. Clarify your individual booking, connection acceptance, immigration and baggage."],
     airline: ["Recheck flight times and terminals", "Check with the airlines before departure; this website has no live flight status."],
-    baggage: ["Confirm international baggage allowances", "Specific allowances for the outbound flights and Kuwait Airways are missing. IndiGo ticket: 7 kg cabin and 20 kg checked baggage per person."],
+    baggage: ["Confirm international baggage allowances", "Specific allowances for the outbound flights are missing. New return itinerary: per person, 3 kg personal item, 7 kg cabin and 23 kg checked baggage. IndiGo: 7 kg cabin and 20 kg checked baggage per person."],
     "hotel-details": ["Add hotel booking details", "Rooms, meals, addresses, contacts, check-in/check-out and cancellation terms are missing from the supplied sources."],
     boat: ["Add houseboat details", "Operator, contact, jetty, boarding, route, meals and suitable life jackets."],
     transfers: ["Confirm arranged transfer details", "Pick-up times, meeting points and driver contacts, including Stuttgart–Munich and Frankfurt–Stuttgart."],
-    night: ["Confirm the night transfer on 31 December", "Flora → COK Terminal 3; at the airport by 00:15 on 1 January at the latest. Agree a wake-up call and late-night check-out."],
+    "return-airport-transfer": ["Confirm the early transfer on 1 January", "Flora → COK Terminal 1; arrive by 03:05 at the latest according to the itinerary. Agree a wake-up call and early check-out."],
+    "return-stuttgart": ["Reconfirm onward travel from Frankfurt", "The replacement flights arrive at 18:45 on 1 January. Adjust the arranged transfer to Stuttgart for the new arrival."],
     wedding: ["Add the wedding programme", "Venues, times, clothing and transfers for 8–10 December; these days remain reserved."],
     entry: ["Check entry and transit requirements", "Check passport validity, visas and any transit requirements with official sources for your nationality."],
     health: ["Check travel health and insurance", "Arrange individual medical advice, necessary medication, overseas cover and emergency contacts in good time."],
@@ -240,7 +241,7 @@ window.TRIP_EN = {
     swim: ["Beach and boat", "Swimwear and sun protection. Confirm suitable life jackets with the operator; do not assume they are available."]
   },
   practical: [
-    ["Local times", "In December/January, India is 4 hours 30 minutes ahead of Germany. Kuwait is 2 hours ahead of Germany. Flight times are always shown in the time zone of the relevant airport."],
+    ["Local times", "In December/January, India is 4 hours 30 minutes ahead of Germany. Flight times are always shown in the time zone of the relevant airport."],
     ["Water & food", "Use safe drinking water and avoid ice if its quality is unclear. Choose freshly cooked, thoroughly heated food; ask about ingredients and spice levels."],
     ["Sea & backwaters", "Do not infer safe swimming from photos or maps. Follow local advice, flags, weather and currents. Actively supervise children near water and check suitable life jackets."],
     ["Health & entry requirements", "Not individual medical or legal advice. Check travel health, vaccinations, visas and transit conditions with the relevant official authorities."],
