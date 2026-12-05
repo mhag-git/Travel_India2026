@@ -26,7 +26,7 @@ Danach `http://127.0.0.1:8080/` öffnen. Zum Beenden im Terminal Strg+C drücken
 
 Im Kopfbereich unter **Sprache / Language** zwischen **Deutsch** und **English** umschalten. Standard ist Deutsch; die Auswahl wird auf diesem Gerät im Browser gespeichert und beim nächsten Öffnen wiederhergestellt. Ist der Browser-Speicher gesperrt, funktioniert der Wechsel für die aktuelle Sitzung mit sichtbarem Speicherhinweis.
 
-Die Auswahl gilt für Navigation, Tagesplan, Route, Unterkünfte, Flüge, Ortsguides einschließlich Restaurant- und Shoppingtipps, Karte, Aufgaben, Quellen, Hinweise und Druckansicht. Datum und Wochentage verwenden deutsche bzw. britisch-englische Formate; Flugzeiten bleiben unverändert in der jeweiligen Flughafen-Zeitzone. Ausgewählter Tag, Ort, Kartenstation und Checklisten bleiben beim Wechsel erhalten. Beide Sprachen sind im Offline-Paket enthalten; es wird kein Übersetzungsdienst aufgerufen.
+Die Auswahl gilt für Navigation, Tagesplan, Route, Unterkünfte, Flüge, Ortsguides einschließlich Restaurant-, Shopping- und Fitnesstipps, Karte, Aufgaben, Quellen, Hinweise und Druckansicht. Datum und Wochentage verwenden deutsche bzw. britisch-englische Formate; Flugzeiten bleiben unverändert in der jeweiligen Flughafen-Zeitzone. Ausgewählter Tag, Ort, Kartenstation und Checklisten bleiben beim Wechsel erhalten. Beide Sprachen sind im Offline-Paket enthalten; es wird kein Übersetzungsdienst aufgerufen.
 
 Importierte Privatdaten werden nicht übersetzt oder verändert. Namen, Buchungscodes, Ticketangaben und eigene Notizen bleiben exakt in der Originalsprache; nur die umgebende Bedienoberfläche wechselt.
 
@@ -35,6 +35,8 @@ Importierte Privatdaten werden nicht übersetzt oder verändert. Namen, Buchungs
 Unter **Privatdaten** die separate JSON-Datei auswählen. Der Browser liest sie lokal, validiert das Format und speichert ausschließlich unterstützte Textfelder in `localStorage`. Es findet kein Upload statt. Import auf jedem Gerät separat durchführen. Die Speicherung ist unverschlüsselt und an Website-Adresse, Browserprofil und Gerät gebunden; Browserdaten können gelöscht oder verdrängt werden. Keine gemeinsam genutzten Geräte verwenden.
 
 Private Daten sind nur im privaten Bereich sichtbar und werden in keiner Druckansicht ausgegeben. **Lokale Privatdaten löschen** entfernt den gespeicherten Import, nicht die Originaldatei. Originaltickets zusätzlich sicher offline mitführen. Keine automatische Synchronisierung, keine Wiederherstellung aus GitHub.
+
+Die Privatdatei wurde am 05.12.2026 um die Bahnbuchung ergänzt. Nach Veröffentlichung der neuen Website auf jedem Gerät erneut importieren; ein bereits gespeicherter Kuwait-Rückflug wird bis dahin als storniert gekennzeichnet.
 
 Dateiformat:
 
@@ -63,11 +65,13 @@ Erlaubte `journey`-Werte: `outbound`, `goa-blr`, `blr-cok`, `return`. Keine Doku
 - `i18n.js`: englische Oberflächentexte und Zusammenführung der Sprachdaten. Deutsche Texte sind die Schlüssel. Bei Änderungen an deutscher Bedienoberfläche auch die zugehörige Übersetzung anpassen; unveränderte Eigennamen benötigen keinen Eintrag.
 - `app.js`: Darstellung, Sprachwahl, lokale Checklisten und Privatdatenimport.
 - `styles.css`: responsive Gestaltung und ausschließlich öffentliche Druckansicht.
-- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v7`, beim nächsten Mal `india2026-v8`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
+- Nach Inhaltsänderungen in `sw.js` die Versionskennung erhöhen (aktuell `india2026-v10`, beim nächsten Mal `india2026-v11`). Geänderte Dateien gemeinsam hochladen. Danach Website neu laden; gegebenenfalls **Offline-Stand aktualisieren** verwenden und ein zweites Mal laden, wenn ein neuer Stand angezeigt wird.
 
 Die Restauranttipps stehen in `data.js` unter `guides` → `kochi` als Einträge mit „Restauranttipp“. Jede Kartensuche enthält die konkrete Filiale. Betreiberseiten und ergänzende Restaurantverzeichnisse stehen unter `sources`; Öffnungszeiten, Preise und Tischverfügbarkeit werden nicht als bestätigt übernommen.
 
 Die Shoppingtipps stehen unter `guides` → `bengaluru`: Nuvrah (12, Kasturba Cross Road), Saundh (Shop No. 171, Commercial Street) und die vermutlich mit „Commercial Road“ gemeinte Commercial Street als Einkaufsgebiet. Adressen, Kartensuchen und Quellen sind hinterlegt; die Tipps bleiben optional und ändern keine Hochzeitstermine. Adressrecherche: 27.11.2026; Öffnung und Warenbestand vor Ort prüfen.
+
+Die Fitnesstipps stehen in den Ortsguides für Goa, Bengaluru, Kochi, Munnar, Thekkady und Marari. CrossFit-/HYROX-Angebote und normale Fitnessstudio-Alternativen sind ausdrücklich unterschieden; die Angaben zu DNA und Combat Fitness Cult beruhen auf Beiträgen von 2025, die aktuelle Zugehörigkeit bzw. das aktuelle Angebot ist nicht bestätigt. Quellen und Kartensuchen sind hinterlegt. Recherche: 29.11.2026; Kurszeiten, Gasttraining, Ausstattung, Preise und Anfahrt vorab prüfen. Für Kainakary und die Bootnacht wurde kein CrossFit-/HYROX-Angebot verlässlich bestätigt.
 
 Flugdaten enthalten den vollständigen Zeitpunkt einschließlich UTC-Offset und die jeweilige Flughafen-Zeitzone. **Keine Ortszeiten ohne Anpassung des Offsets ändern.** `scheduleSource` verweist bei den beiden Air-India-Segmenten auf den datumsspezifisch recherchierten öffentlichen Flugplan einschließlich Prüfdatum. Ohne dieses Feld gelten weiterhin die vorliegenden Buchungsunterlagen, nicht eine erneute Bestätigung. Neue Zeiten nur für das richtige Datum und die richtige Strecke übernehmen; anschließend Hinweise, Aufgaben, Umstiegszeiten und Tagesplan in beiden Sprachen anpassen. Öffentliche Flugpläne bestätigen keine individuelle Buchung.
 
@@ -88,8 +92,12 @@ Im [offiziellen Air-India-Flugplan](https://www.airindia.com/in/en/book/flight-s
 
 Mumbai: planmäßiger Aufenthalt 2 Std. 5 Min. in Terminal 2. Anschlussfreigabe, Einreise und Gepäckverfahren sowie die individuelle Buchung weiterhin mit Air India abgleichen; keine Aussage über garantierte Mindestumstiegszeit. Abholung in Goa auf den neuen Planstand abstimmen.
 
-Die übrigen fünf Segmente wurden recherchiert, aber **nicht erneut bestätigt**; ihre Buchungszeiten bleiben unverändert. Lufthansa zeigt den Status erst fünf Tage im Voraus, am Prüftag nur bis 02.12. IndiGo lieferte für GOI–BLR und BLR–COK keine verwertbaren Flugplanergebnisse (kein Streichungsnachweis). Kuwait Airways war wegen Zeitüberschreitungen nicht auswertbar. Drittanbieter widersprachen sich bzw. zeigten andere Tage; diese Zeiten wurden nicht übernommen. Die Grenzen der Recherche stehen auch bei den Quellen und einzelnen Flügen. Kein automatischer Abruf oder Live-Status.
+Die drei Lufthansa- und IndiGo-Segmente wurden recherchiert, aber **nicht erneut bestätigt**; ihre Buchungszeiten bleiben unverändert. Lufthansa zeigte den Status am Prüftag nur bis 02.12. IndiGo lieferte für GOI–BLR und BLR–COK keine verwertbaren Flugplanergebnisse (kein Streichungsnachweis). Drittanbieter widersprachen sich bzw. zeigten andere Tage; diese Zeiten wurden nicht übernommen. Kein automatischer Abruf oder Live-Status.
 
-Offen: aktuelle individuelle Flugbuchungen, internationale Freigepäckgrenzen, nicht genannte Terminals, Hotelbuchungsleistungen und Kontakte, Hausbootanbieter/Anleger sowie Abholzeiten. Guide-Vorschläge sind keine Buchungen und keine bestätigten Öffnungszeiten. Genaue Hoteladressen wurden nicht erfunden; Kartensuchen müssen mit den Gastgebern abgeglichen werden.
+Offen: aktuelle individuelle Flugbuchungen, Freigepäckgrenzen der Hinreise, nicht genannte Terminals, Hotelbuchungsleistungen und Kontakte, Hausbootanbieter/Anleger sowie Abholzeiten. Guide-Vorschläge sind keine Buchungen und keine bestätigten Öffnungszeiten. Genaue Hoteladressen wurden nicht erfunden; Kartensuchen müssen mit den Gastgebern abgeglichen werden.
 
-Die Rückreise endet flugseitig in **Frankfurt**, nicht Stuttgart. KU 358 startet am **01.01.2027 um 03:15 Uhr**; Flughafenfahrt und Hotelabreise sind bereits am **31.12.2026 abends** zu planen.
+### Ersatz-Rückreise vom 01.01.2027
+
+Die am 03.12.2026 lokal ausgewertete Ersatz-Reiseroute ersetzt die stornierte Verbindung über Kuwait: **AI 2638** Kochi Terminal 1 06:05 → Neu-Delhi Terminal 3 09:10 und **AI 2029** Neu-Delhi Terminal 3 12:55 → Frankfurt Terminal 1 18:45, jeweils Ortszeit. Umstieg 3 Std. 45 Min.; Gepäck laut Reiseroute durchgecheckt. Die Reiseroute empfiehlt, spätestens um 03:05 Uhr am Flughafen Kochi einzutreffen. Hoteltransfer auf die neue Zeit abstimmen. Freigepäck für beide Segmente: pro Person je ein persönlicher Gegenstand bis 3 kg, Handgepäck bis 7 kg und Aufgabegepäck bis 23 kg; Abmessungen siehe Flugkarten. Neue Reiseroute ist Buchungsstand, kein Live-Status.
+
+Weiterreise laut Bahnticket: **ICE 1015**, Frankfurt Flughafen Fernbahnhof am 01.01. um 20:22 Uhr → Stuttgart Hbf 21:33 Uhr, 2. Klasse mit Reservierung; zuggebunden. Planmäßiger Abstand zur Flugankunft: 1 Std. 37 Min., kein garantierter Anschluss. Gleise und Fahrtstatus prüfen, für Gepäck und Weg zum Fernbahnhof Zeit einplanen; bei Flugverspätung Bedingungen mit DB und Airline klären. Buchungs- und Sitzplatzdaten stehen nur in der separaten Privatdatei.
