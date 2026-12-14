@@ -307,6 +307,18 @@
   });
   function renderFlights() {
     $("#flights-content").innerHTML = T.journeys.map((journey) => `<section class="flight-group"><h2>${esc(journey.title)}</h2><p>${esc(journey.note)}</p>${T.flights.filter((flight) => flight.journey === journey.id).map((flight) => `<article class="flight"><div class="flight-header"><h3>${esc(flight.number)} · ${esc(flight.airline)}</h3><span class="meta">${t(flight.scheduleSource ? "Airline-Flugplan · kein Live-Status" : "Buchungsstand · kein Live-Status")}</span></div><div class="flight-path"><div><span class="airport-code">${esc(flight.from)}</span><div>${esc(flight.fromName)}</div><span class="flight-time">${esc(timeOnly(flight.departure, flight.fromZone))} ${t("Uhr")}</span><span class="meta">${shortDate(localDate(flight.departure))}<br>${esc(flight.fromZone)}</span></div><div class="flight-middle">${flight.arrival ? duration(flight) : t("Ankunft offen")}</div><div><span class="airport-code">${esc(flight.to)}</span><div>${esc(flight.toName)}</div><span class="flight-time">${flight.arrival ? `${esc(timeOnly(flight.arrival, flight.toZone))} ${t("Uhr")}` : esc(flight.arrivalCandidates.map((candidate) => timeOnly(candidate, flight.toZone)).join(" / "))}</span><span class="meta">${shortDate(localDate(flight.arrival || flight.arrivalCandidates[0]))}<br>${esc(flight.toZone)}</span></div></div><div class="flight-details"><div>${t("Abflugterminal:")} ${flight.fromTerminal ? esc(flight.fromTerminal) + " " + t(flight.scheduleSource ? "laut Flugplan" : "laut Beleg") : t("nicht angegeben")}</div><div>${t("Ankunftsterminal:")} ${flight.toTerminal ? esc(flight.toTerminal) + " " + t(flight.scheduleSource ? "laut Flugplan" : "laut Beleg") : t("nicht angegeben")}</div><div>${esc(flight.baggage)}</div><div>${flight.arrival ? t("Dauer aus den Ortszeiten berechnet.") : badge(t("Ankunftszeit ungeklärt"), true)}</div></div><p class="flight-note">${esc(flight.note)}</p>${flightScheduleSource(flight)}</article>`).join("")}</section>`).join("");
+    $("#flights-content").querySelectorAll(".flight-group").forEach((section, index) => {
+      const links = journeySources(T.journeys[index]);
+      if (links) section.querySelector("p")?.insertAdjacentHTML("afterend", links);
+    });
+  }
+  function journeySources(journey) {
+    if (!journey.sources?.length) return "";
+    const links = journey.sources.map((id) => {
+      const item = T.sources.find((entry) => entry.id === id);
+      return item?.url ? link(item.url, item.title) : item ? `<span>${esc(item.title)}</span>` : "";
+    }).filter(Boolean).join("");
+    return links ? `<div class="inline-links flight-sources">${links}</div>` : "";
   }
   function flightScheduleSource(flight) {
     if (!flight.scheduleSource) return "";
